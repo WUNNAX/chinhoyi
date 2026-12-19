@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinhoyi · Zimbabwe · Business Map</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #f9fafc; color: #1e2a3a; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    h2 { font-size: 2.2rem; margin-bottom: 1.25rem; position: relative; display: inline-block; }
+    h2:after { content: ''; position: absolute; bottom: -0.6rem; left: 0; width: 70px; height: 4px; background: #e67e22; border-radius: 4px; }
+    .btn { display: inline-block; background: #e67e22; color: #fff; padding: 0.8rem 2rem; border-radius: 40px; font-weight: 600; text-decoration: none; transition: background 0.2s ease, transform 0.1s ease; box-shadow: 0 8px 16px rgba(230,126,34,0.2); border: none; cursor: pointer; }
+    .btn:hover { background: #d35400; transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid #e67e22; color: #e67e22; box-shadow: none; }
+    .btn-outline:hover { background: #e67e22; color: #fff; }
+
+    /* NAV */
+    .navbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); padding: 0.9rem 0; position: sticky; top: 0; z-index: 1000; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #1e2a3a; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .logo i { color: #e67e22; font-size: 2rem; }
+    .logo span { background: linear-gradient(135deg,#1e2a3a,#2c3e50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; font-weight: 500; }
+    .nav-links a { text-decoration: none; color: #1e2a3a; font-size: 1.05rem; transition: color 0.2s; padding-bottom: 0.3rem; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { color: #e67e22; border-bottom-color: #e67e22; }
+    .menu-toggle { display: none; font-size: 1.8rem; background: none; border: none; color: #1e2a3a; cursor: pointer; }
+
+    /* HERO */
+    .hero { background: linear-gradient(120deg,#f0f7fa,#e3eef5); padding: 3rem 0 5rem; }
+    .hero-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+    .hero-text { flex: 1 1 350px; }
+    .hero-text h1 { font-size: 3.2rem; font-weight: 700; color: #0b1c2b; margin-bottom: 1rem; }
+    .hero-text h1 i { color: #e67e22; font-size: 2.8rem; margin-right: 0.5rem; }
+    .hero-text p { font-size: 1.3rem; color: #2c3e50; margin-bottom: 2rem; max-width: 550px; }
+    .hero-image { flex: 1 1 300px; text-align: center; }
+    .hero-image i { background: #fff; padding: 1.5rem; border-radius: 50%; box-shadow: 0 25px 40px -10px rgba(0,0,0,0.1); color: #e67e22; font-size: 6rem; display: inline-block; }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 2rem; margin-top: 2rem; }
+    .card { background: #fff; padding: 2rem 1.8rem; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #eef2f6; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 25px 40px rgba(0,0,0,0.06); }
+    .card i { font-size: 2.8rem; color: #e67e22; margin-bottom: 1.2rem; }
+    .card h3 { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .card p { color: #4a5b6b; font-size: 1rem; }
+
+    /* ABOUT */
+    .about-grid { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; }
+    .about-text { flex: 1 1 300px; }
+    .about-text p { margin-bottom: 1rem; color: #2e4053; font-size: 1.1rem; }
+    .about-stats { flex: 1 1 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat { background: #fff; padding: 1.5rem; border-radius: 18px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.02); }
+    .stat .number { font-size: 2.4rem; font-weight: 700; color: #e67e22; }
+    .stat .label { font-size: 0.95rem; color: #5d6d7e; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* GALLERY */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.8rem; margin-top: 2rem; }
+    .gallery-item { background: #fff; border-radius: 24px; padding: 1.8rem 1.5rem; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.02); border: 1px solid #e9edf2; transition: all 0.2s; }
+    .gallery-item i { font-size: 3rem; color: #2c3e50; margin-bottom: 1rem; background: #fef5e7; padding: 1rem; border-radius: 30px; width: fit-content; margin-left: auto; margin-right: auto; }
+    .gallery-item h4 { font-size: 1.3rem; margin-bottom: 0.6rem; font-weight: 600; }
+    .gallery-item p { color: #5a6c7e; font-size: 0.95rem; }
+
+    /* CAVE DETAILS */
+    .cave-details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: #fff; border-radius: 28px; padding: 2.5rem; margin-top: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.02); }
+    .cave-details h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+    .cave-details ul { list-style: none; }
+    .cave-details li { margin-bottom: 0.9rem; display: flex; gap: 0.7rem; align-items: baseline; }
+    .cave-details li i { color: #e67e22; width: 1.4rem; text-align: center; }
+
+    /* INFO CARDS */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 2rem; margin-top: 1.5rem; }
+    .info-card { background: #fff; padding: 1.8rem; border-radius: 20px; border-left: 6px solid #e67e22; box-shadow: 0 10px 25px rgba(0,0,0,0.02); }
+    .info-card h4 { font-size: 1.25rem; margin-bottom: 0.8rem; color: #1e2a3a; }
+    .info-card p, .info-card ul { color: #3e5569; font-size: 0.98rem; }
+    .info-card ul { padding-left: 1.3rem; margin-top: 0.4rem; }
+    .info-card li { margin-bottom: 0.4rem; }
+
+    /* ACCOM */
+    .accom-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .accom-card { background: #fff; border-radius: 18px; padding: 1.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #e9edf2; }
+    .accom-card h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .accom-card .rating { color: #e67e22; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .accom-card .price { font-weight: 700; font-size: 1.1rem; color: #1e2a3a; }
+    .accom-card .note { font-size: 0.85rem; color: #7f8c8d; margin-top: 0.5rem; }
+
+    /* GOOD TO KNOW */
+    .good-to-know { background: #fef9f0; border-radius: 24px; padding: 2.5rem; margin-top: 2rem; border: 1px solid #fdebd0; }
+    .good-to-know h3 { font-size: 1.6rem; margin-bottom: 1.2rem; color: #a04000; }
+    .good-to-know-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; }
+    .good-to-know-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+    .good-to-know-item i { color: #e67e22; font-size: 1.3rem; margin-top: 0.2rem; }
+
+    /* ===== MAP SECTION ===== */
+    #map-section { background: #0f1a24; color: #fff; }
+    #map-section h2 { color: #fff; }
+    #map-section h2:after { background: #f39c12; left: 50%; transform: translateX(-50%); width: 100px; }
+    #map-section .subtitle { text-align: center; color: #b0c4d9; max-width: 650px; margin: 0 auto 2rem; font-size: 1.1rem; }
+    .map-controls { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-bottom: 1.5rem; }
+    .filter-btn { background: rgba(255,255,255,0.08); color: #e0e8f0; border: 1px solid rgba(255,255,255,0.15); padding: 0.5rem 1.3rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+    .filter-btn:hover, .filter-btn.active { background: #e67e22; color: #fff; border-color: #e67e22; }
+    .map-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.8rem; align-items: start; }
+    .business-list { background: #1a2a38; border-radius: 20px; padding: 1.2rem; max-height: 560px; overflow-y: auto; }
+    .business-list h3 { font-size: 1.05rem; color: #e0e8f0; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .business-list h3 span { font-size: 0.8rem; color: #e67e22; font-weight: 500; }
+    .business-list ul { list-style: none; }
+    .business-list li { padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.2s; border-radius: 8px; }
+    .business-list li:hover { background: rgba(230,126,34,0.15); }
+    .business-list li strong { display: block; color: #f0f4f8; font-size: 0.95rem; }
+    .business-list li small { color: #8ba3b8; font-size: 0.82rem; display: block; margin-top: 0.15rem; }
+    #businessMap { height: 560px; width: 100%; border-radius: 20px; border: 2px solid rgba(255,255,255,0.08); z-index: 1; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-top: 1.2rem; font-size: 0.88rem; color: #b0c4d9; }
+    .map-legend span { display: flex; align-items: center; gap: 0.4rem; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .map-note { text-align: center; font-size: 0.82rem; color: #6e8499; margin-top: 1rem; }
+
+    /* CTA */
+    .cta-section { background: #1e2a3a; color: #fff; text-align: center; padding: 4rem 0; border-radius: 40px 40px 0 0; margin-top: 2rem; }
+    .cta-section h2 { color: #fff; }
+    .cta-section h2:after { background: #f39c12; left: 50%; transform: translateX(-50%); width: 100px; }
+    .cta-section p { max-width: 600px; margin: 1.5rem auto 2.5rem; font-size: 1.2rem; opacity: 0.85; }
+
+    footer { background: #0f1a24; color: #b0c4d9; padding: 2rem 0; text-align: center; font-size: 0.95rem; }
+    footer i { color: #e67e22; margin: 0 0.2rem; }
+
+    /* Leaflet popup overrides */
+    .leaflet-popup-content-wrapper { border-radius: 14px; }
+    .leaflet-popup-content { font-family: system-ui, sans-serif; font-size: 0.92rem; line-height: 1.5; }
+    .leaflet-popup-content strong { color: #1e2a3a; font-size: 1rem; }
+    .leaflet-popup-content .popup-cat { display: inline-block; font-size: 0.72rem; background: #fef5e7; color: #d35400; padding: 0.15rem 0.6rem; border-radius: 20px; margin-top: 0.4rem; font-weight: 600; }
+    .leaflet-popup-content .popup-addr { color: #5a6c7e; margin-top: 0.35rem; display: block; }
+
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; }
+      .business-list { max-height: 260px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 1rem; padding: 1.5rem 0; text-align: center; }
+      .nav-links.show { display: flex; }
+      .menu-toggle { display: block; }
+      .hero-text h1 { font-size: 2.5rem; }
+      .hero-text p { font-size: 1.1rem; }
+      h2 { font-size: 1.9rem; }
+      .about-stats { grid-template-columns: 1fr; }
+      .cave-details { grid-template-columns: 1fr; padding: 1.8rem; }
+      .good-to-know { padding: 1.8rem; }
+      .cta-section { border-radius: 30px 30px 0 0; }
+    }
+    @media (max-width: 480px) {
+      .hero-image i { font-size: 4rem; padding: 1rem; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .btn { padding: 0.7rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo"><i class="fas fa-map-pin"></i><span>Chinhoyi</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#attractions">Attractions</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#map-section">Business Map</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1><i class="fas fa-location-dot"></i> Chinhoyi</h1>
+          <p>Heart of Mashonaland West · Gateway to the Caves & adventure.</p>
+          <a href="#discover" class="btn">Explore</a>
+        </div>
+        <div class="hero-image"><i class="fas fa-mountain-sun"></i></div>
+      </div>
+    </section>
+
+    <!-- DISCOVER -->
+    <section id="discover">
+      <div class="container">
+        <h2>Why Chinhoyi?</h2>
+        <div class="cards">
+          <div class="card"><i class="fas fa-water"></i><h3>Chinhoyi Caves</h3><p>Famous for the cobalt-blue Sleeping Pool and fascinating limestone formations.</p></div>
+          <div class="card"><i class="fas fa-utensils"></i><h3>Local Flavor</h3><p>Enjoy traditional dishes, fresh produce, and warm Zimbabwean hospitality.</p></div>
+          <div class="card"><i class="fas fa-hiking"></i><h3>Adventure</h3><p>Hiking, cave exploration, and scenic views of the surrounding landscape.</p></div>
+          <div class="card"><i class="fas fa-landmark"></i><h3>History & Culture</h3><p>Rich heritage, nearby rock art, and a community with deep roots.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section style="background:#f2f6fa;">
+      <div class="container">
+        <h2>About Chinhoyi</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p><strong>Chinhoyi</strong> is a town in northern Zimbabwe, the capital of Mashonaland West Province, about 117 km northwest of Harare along the main road to Zambia.</p>
+            <p>Best known for the stunning <strong>Chinhoyi Caves</strong> — a national monument — the town is a hub for tourism, agriculture, and commerce.</p>
+            <p>The name <strong>"Chinhoyi"</strong> comes from a local chief who defeated the outlaw Nyamakwere. The colonial name "Sinoia" was later abandoned.</p>
+            <p>On <strong>28 April 1966</strong>, the Battle of Sinoia became the first engagement of Zimbabwe's liberation war. The Chinhoyi Seven Heroes Monument stands less than a kilometre from the town centre on the Chirundu road.</p>
+          </div>
+          <div class="about-stats">
+            <div class="stat"><div class="number">~80k</div><div class="label">Population</div></div>
+            <div class="stat"><div class="number">117 km</div><div class="label">from Harare</div></div>
+            <div class="stat"><div class="number">1,200 m</div><div class="label">Elevation</div></div>
+            <div class="stat"><div class="number">1966</div><div class="label">Liberation War</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTRACTIONS -->
+    <section id="attractions">
+      <div class="container">
+        <h2>Top Attractions</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item"><i class="fas fa-water"></i><h4>Chinhoyi Caves</h4><p>Sleeping Pool, bat caves, and mystical blue water.</p></div>
+          <div class="gallery-item"><i class="fas fa-tree"></i><h4>Mana Pools (day trip)</h4><p>Wildlife and Unesco site nearby (seasonal access).</p></div>
+          <div class="gallery-item"><i class="fas fa-museum"></i><h4>Chinhoyi Museum</h4><p>Local history, geology, and cultural artifacts.</p></div>
+          <div class="gallery-item"><i class="fas fa-church"></i><h4>St. Peter's Church</h4><p>Historic mission church and serene grounds.</p></div>
+          <div class="gallery-item"><i class="fas fa-store"></i><h4>Morning Market</h4><p>Fresh produce and daily goods, authentic provincial atmosphere.</p></div>
+          <div class="gallery-item"><i class="fas fa-seedling"></i><h4>Farm Trails</h4><p>Sugarcane and corn farms offer walking and birdwatching.</p></div>
+          <div class="gallery-item"><i class="fas fa-monument"></i><h4>Chinhoyi Seven Heroes Monument</h4><p>Open-air museum honouring the liberation war.</p></div>
+          <div class="gallery-item"><i class="fas fa-info-circle"></i><h4>Interpretation Centre</h4><p>Cave geology, local legends, and conservation display.</p></div>
+        </div>
+
+        <div class="cave-details">
+          <div>
+            <h3>Chinhoyi Caves · Deep Dive</h3>
+            <ul>
+              <li><i class="fas fa-ruler-vertical"></i> Depth: over 171 m (ZimParks official), some sources say 80 m+</li>
+              <li><i class="fas fa-temperature-low"></i> Water temperature: around 22°C year-round</li>
+              <li><i class="fas fa-clock"></i> Best viewing: around noon when sunlight shines directly into the pool</li>
+              <li><i class="fas fa-ticket-alt"></i> Entry fee: approx. US$10–15 for foreigners</li>
+              <li><i class="fas fa-user-tie"></i> Dark Cave guided tour: ~45 min, guide tip ~US$2–5</li>
+              <li><i class="fas fa-walking"></i> Park trails: short trails through msasa woodland, ~1 hr</li>
+              <li><i class="fas fa-hourglass-half"></i> Suggested duration: 2–3 hours</li>
+            </ul>
+          </div>
+          <div>
+            <h3>History & Sacredness</h3>
+            <ul>
+              <li><i class="fas fa-history"></i> Used by the Shona people as grain storage and refuge since the 16th century</li>
+              <li><i class="fas fa-book"></i> In 1830, the Angoni tribe threw victims into the cave</li>
+              <li><i class="fas fa-pray"></i> Still a site for spirit mediums — respect ceremonies when encountered</li>
+              <li><i class="fas fa-landmark"></i> National Monument status</li>
+              <li><i class="fas fa-users"></i> Sacred to local communities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL ESSENTIALS -->
+    <section id="travel" style="background:#f2f6fa;">
+      <div class="container">
+        <h2>Travel Essentials</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4><i class="fas fa-car" style="margin-right:0.5rem;"></i> Getting There</h4>
+            <ul>
+              <li><strong>Distance:</strong> ~117 km from Harare</li>
+              <li><strong>Drive time:</strong> ~1 hr 35 min via A1 highway</li>
+              <li><strong>Public transport:</strong> Shared minibuses or taxis</li>
+              <li><strong>Getting around:</strong> Town centre is compact and walkable</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-calendar-alt" style="margin-right:0.5rem;"></i> Best Time to Visit</h4>
+            <ul>
+              <li><strong>Best months:</strong> May–October (dry season)</li>
+              <li><strong>Ideal:</strong> April–October</li>
+              <li><strong>Rainy season:</strong> November–March</li>
+              <li><strong>Temperature:</strong> Avg high 28°C; low ~11°C in June/July</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-money-bill-wave" style="margin-right:0.5rem;"></i> Money & Power</h4>
+            <ul>
+              <li><strong>Currency:</strong> Bring small US dollar cash — do not rely on cards</li>
+              <li><strong>Power:</strong> Outages are frequent and may last a long time</li>
+              <li><strong>Health:</strong> Do not enter rivers or reservoirs — schistosomiasis risk</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.8rem; margin-top:3rem; margin-bottom:0.5rem;">Where to Stay</h3>
+        <div class="accom-grid">
+          <div class="accom-card"><h4>The Woodlands Retreat</h4><div class="rating">★ 9.4/10</div><div class="price">~CA$72 / night</div><div class="note">Top-rated, comfortable</div></div>
+          <div class="accom-card"><h4>The View Luxury Guest House</h4><div class="rating">★ Good reviews</div><div class="price">~CA$41 / night</div><div class="note">Great value</div></div>
+          <div class="accom-card"><h4>Orange Grove Motel</h4><div class="rating" style="color:#c0392b;">★ 2/10</div><div class="price">—</div><div class="note">Poor reviews — not recommended</div></div>
+          <div class="accom-card"><h4>Chinhoyi Caves Campsite</h4><div class="rating">★ Budget</div><div class="price">Low cost</div><div class="note">Recreational park camping</div></div>
+        </div>
+
+        <div class="good-to-know">
+          <h3><i class="fas fa-lightbulb" style="margin-right:0.6rem;"></i> Good to Know</h3>
+          <div class="good-to-know-grid">
+            <div class="good-to-know-item"><i class="fas fa-city"></i><div><strong>Working town:</strong> Limited nightlife — mainly beer halls and student bars.</div></div>
+            <div class="good-to-know-item"><i class="fas fa-bed"></i><div><strong>Stopover, not long stay:</strong> Suitable as a one-night stopover.</div></div>
+            <div class="good-to-know-item"><i class="fas fa-star"></i><div><strong>Choose carefully:</strong> Some hotels have poor reviews (Orange Grove Motel 2/10).</div></div>
+            <div class="good-to-know-item"><i class="fas fa-hand-holding-heart"></i><div><strong>Respect local customs:</strong> The caves are sacred — be respectful during ceremonies.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NEW: INTERACTIVE BUSINESS MAP ========== -->
+    <section id="map-section">
+      <div class="container">
+        <h2 style="text-align:center; display:block;">Chinhoyi Business Map</h2>
+        <p class="subtitle">Explore businesses across Chinhoyi. Filter by category or click a name to zoom in. <em>Approximate positions based on known addresses and town layout.</em></p>
+
+        <div class="map-controls" id="mapControls">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="retail">Retail</button>
+          <button class="filter-btn" data-cat="services">Services</button>
+          <button class="filter-btn" data-cat="medical">Medical</button>
+          <button class="filter-btn" data-cat="manufacturing">Manufacturing</button>
+          <button class="filter-btn" data-cat="other">Other</button>
+        </div>
+
+        <div class="map-layout">
+          <aside class="business-list">
+            <h3>Businesses <span id="bizCount">0</span></h3>
+            <ul id="bizList"></ul>
+          </aside>
+          <div id="businessMap"></div>
+        </div>
+
+        <div class="map-legend">
+          <span><span class="legend-dot" style="background:#e67e22;"></span> Retail</span>
+          <span><span class="legend-dot" style="background:#3498db;"></span> Services</span>
+          <span><span class="legend-dot" style="background:#e74c3c;"></span> Medical</span>
+          <span><span class="legend-dot" style="background:#2ecc71;"></span> Manufacturing</span>
+          <span><span class="legend-dot" style="background:#9b59b6;"></span> Other</span>
+        </div>
+        <p class="map-note">Coordinates are approximate — derived from Plus Codes, street addresses and known town layout. Zoom in to verify.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta-section">
+      <div class="container">
+        <h2>Plan Your Visit</h2>
+        <p>Chinhoyi welcomes you. Whether for a day trip or a longer stay, discover the warmth and wonder of Zimbabwe's Mashonaland West.</p>
+        <a href="#" class="btn btn-outline" style="border-color:#e67e22; color:#e67e22; background:transparent;">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><i class="fas fa-map-pin"></i> Chinhoyi · Mashonaland West · Zimbabwe</p>
+      <p style="margin-top:0.6rem; font-size:0.85rem;">&copy; 2025 · Discover Chinhoyi · Map data © OpenStreetMap contributors</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function() {
+      /* ---------- Mobile menu ---------- */
+      const toggleBtn = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (toggleBtn && navLinks) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          navLinks.classList.toggle('show');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => navLinks.classList.remove('show'));
+        });
+      }
+
+      /* ---------- BUSINESS DATA ----------
+         Coordinates are approximate, based on Plus Codes (decoded), street layout
+         and known Chinhoyi geography. Town centre ≈ -17.3667, 30.2000
+      */
+      const businesses = [
+        // ---- RETAIL ----
+        { name: "OK Chinhoyi", addr: "J5QR+QRW, A1, Chinhoyi", cat: "retail", lat: -17.3531, lng: 30.1972, note: "Open 07:30–18:00" },
+        { name: "Zimbiti Building", addr: "J54J+842, Chinhoyi", cat: "retail", lat: -17.3682, lng: 30.1985, note: "" },
+        { name: "Dr Siami Complex", addr: "Chinhoyi", cat: "retail", lat: -17.3630, lng: 30.2040, note: "" },
+        { name: "Empire 263 Entertainment", addr: "J5RW+F2X, Chinhoyi", cat: "retail", lat: -17.3535, lng: 30.2068, note: "Open 07:00–17:00" },
+        { name: "Greens Mini Market", addr: "4445 Coldstream, Chinhoyi", cat: "retail", lat: -17.3695, lng: 30.2120, note: "" },
+        { name: "Gains Cash And Carry", addr: "9495 J Tongogara Road, Chinhoyi", cat: "retail", lat: -17.3640, lng: 30.2010, note: "" },
+        { name: "TM Supermarket Chinhoyi 2", addr: "Independence Way, Chinhoyi", cat: "retail", lat: -17.3655, lng: 30.1995, note: "" },
+        { name: "N. Richards Wholesalers", addr: "Stand 41, Masonic Lane, Chinhoyi", cat: "retail", lat: -17.3625, lng: 30.2005, note: "Mon–Fri 08:00–17:00, Sat–Sun 08:00–13:00" },
+        { name: "Farm And City Chinhoyi", addr: "Cnr Magamba & R Mugabe Way, Chinhoyi", cat: "retail", lat: -17.3610, lng: 30.1980, note: "" },
+        { name: "Ram Retail Chinhoyi", addr: "Cnr Chirundu & Mhangura Rd, Chinhoyi", cat: "retail", lat: -17.3585, lng: 30.1940, note: "" },
+        { name: "Metro Peech Chinhoyi", addr: "Chinhoyi", cat: "retail", lat: -17.3660, lng: 30.2030, note: "" },
+        { name: "Packzone Marondera", addr: "Shop 1 Old Chinhoyi Hotel, Chinhoyi", cat: "retail", lat: -17.3645, lng: 30.1990, note: "" },
+        { name: "J Triple M Enterprises", addr: "Shop 14 Altra Mall, Stand 7 Magamba Way, Chinhoyi", cat: "retail", lat: -17.3615, lng: 30.1995, note: "" },
+        { name: "Power Sales", addr: "Shop 28 Magamba Way, Chinhoyi", cat: "retail", lat: -17.3612, lng: 30.2000, note: "" },
+        { name: "Hoped", addr: "J53G+J9R, Chinhoyi", cat: "retail", lat: -17.3690, lng: 30.1950, note: "Open 08:00–18:00" },
+        { name: "Pfungwa Dzakanaka Shopping Centre", addr: "J56Q+QFW, Chinhoyi", cat: "retail", lat: -17.3670, lng: 30.2075, note: "Open 08:00–20:00" },
+        { name: "Ruvimbo Christos Business Center", addr: "J57J+MRG, Chinhoyi", cat: "retail", lat: -17.3660, lng: 30.2090, note: "" },
+
+        // ---- SERVICES (Telecom / Banking / Fuel) ----
+        { name: "Econet Shop Chinhoyi", addr: "Chinhoyi CBD", cat: "services", lat: -17.3635, lng: 30.2005, note: "" },
+        { name: "Econet Chinhoyi Gadzema", addr: "Gadzema Bus Terminus", cat: "services", lat: -17.3590, lng: 30.1965, note: "" },
+        { name: "Econet Chinhoyi", addr: "Chinhoyi Town Bus Terminus", cat: "services", lat: -17.3648, lng: 30.1992, note: "" },
+        { name: "Econet Mini Shop Chinhoyi Town", addr: "Chinhoyi Town Bus Terminus", cat: "services", lat: -17.3648, lng: 30.1994, note: "" },
+        { name: "Econet Shop Weph Commercial", addr: "Gadzema Bus Stop", cat: "services", lat: -17.3592, lng: 30.1960, note: "" },
+        { name: "Econet Shop Teshio Chinhoyi", addr: "No 2 Stand 470 Magamba Way, Chinhoyi", cat: "services", lat: -17.3608, lng: 30.1992, note: "" },
+        { name: "Telecel", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3630, lng: 30.2015, note: "OpenStreetMap data" },
+        { name: "ZB Bank", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3632, lng: 30.2018, note: "OpenStreetMap data" },
+        { name: "Falcon (Fuel)", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3628, lng: 30.2012, note: "OpenStreetMap data" },
+        { name: "Kimron Dry Cleaners", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3633, lng: 30.2020, note: "OpenStreetMap data" },
+
+        // ---- MEDICAL ----
+        { name: "Dr T. Mutungamiri (Ophthalmologist)", addr: "Chinhoyi Eye Centre, 10 Magamba Way, CBZ Building", cat: "medical", lat: -17.3620, lng: 30.1998, note: "+263718685315" },
+        { name: "Dr Maponga (Maponga Surgery)", addr: "15219 Industrial Site, Chinhoyi", cat: "medical", lat: -17.3575, lng: 30.2050, note: "+263 77 261 4247" },
+        { name: "Dr Chitambo Surgery", addr: "8 Stand 261A Commercial Street, Chinhoyi", cat: "medical", lat: -17.3640, lng: 30.2008, note: "0712215643 / 0773401530" },
+        { name: "Dr Mataruse Surgery", addr: "Beverly Medical Centre, 10 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3622, lng: 30.2002, note: "263712407566" },
+        { name: "PSMI Medical Clinic – Chinhoyi", addr: "258 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3642, lng: 30.2005, note: "263772424126" },
+        { name: "Dr Mhongovoyo Surgery", addr: "Stand 11564 Gadzema Township, Chinhoyi", cat: "medical", lat: -17.3588, lng: 30.1975, note: "263772702895" },
+        { name: "PSP Chinhoyi Pharmacy", addr: "258 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3641, lng: 30.2006, note: "263772427320" },
+        { name: "PSMI Laboratories Chinhoyi", addr: "Croswill Lab, 9 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3620, lng: 30.2000, note: "26367225473" },
+        { name: "Good Shepherd Pharmacy", addr: "260 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3643, lng: 30.2007, note: "772627207" },
+        { name: "Chinhoyi Provincial Hospital (Radiology)", addr: "1 Shandore Drive, Cold Stream, Chinhoyi", cat: "medical", lat: -17.3705, lng: 30.2150, note: "0712045648" },
+        { name: "Olive Physiotherapy Clinic", addr: "264 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3644, lng: 30.2009, note: "0775532908" },
+        { name: "Natpharm – Chinhoyi", addr: "Chinhoyi Provincial Hospital, A1, Chinhoyi", cat: "medical", lat: -17.3700, lng: 30.2140, note: "+263 67 2124451" },
+        { name: "Bethel Pharmacy", addr: "31 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3618, lng: 30.2005, note: "+263 67 2121514" },
+        { name: "Passion Pharmacy", addr: "Haydon Park Zvimba, 671, Chinhoyi", cat: "medical", lat: -17.3750, lng: 30.2200, note: "" },
+
+        // ---- MANUFACTURING ----
+        { name: "Alaska Dolomite (Pvt) Ltd", addr: "1 Sanyati Road, Opposite The Chinhoyi Caves", cat: "manufacturing", lat: -17.3560, lng: 30.1880, note: "Mon–Fri 07:00–16:30, Sat–Sun closed" },
+
+        // ---- OTHER (from Steward Bank merchant list) ----
+        { name: "Tm Chinhoyi North", addr: "45 Magamba Way", cat: "other", lat: -17.3614, lng: 30.1998, note: "" },
+        { name: "Teshio Trading", addr: "470 Magamba Way", cat: "other", lat: -17.3608, lng: 30.1992, note: "" },
+        { name: "Chunizee Pvt Ltd Chinhoyi", addr: "48 Magamba Way", cat: "other", lat: -17.3613, lng: 30.1997, note: "" },
+        { name: "Mashonaland Turf Club", addr: "5351 Midway Road", cat: "other", lat: -17.3800, lng: 30.1900, note: "" },
+        { name: "Chinenyanga Corporation Food Paradise", addr: "5400 Institutional Stands", cat: "other", lat: -17.3680, lng: 30.2100, note: "" },
+        { name: "Cut Hotel Take Away", addr: "86 Fernlea Farm", cat: "other", lat: -17.3720, lng: 30.1850, note: "" },
+        { name: "Front Office", addr: "86 Fernlea Farm", cat: "other", lat: -17.3722, lng: 30.1852, note: "" },
+        { name: "Swift Chinhoyi", addr: "96 Josiah Tongogara", cat: "other", lat: -17.3642, lng: 30.2012, note: "" },
+        { name: "Kopje Spare Parts Distributors", addr: "Chinhoyi Branch", cat: "other", lat: -17.3650, lng: 30.2020, note: "" },
+        { name: "Pg Timbers Chinhoyi", addr: "Gadzema Rd", cat: "other", lat: -17.3595, lng: 30.1968, note: "" },
+        { name: "Chinhoyi Provincial", addr: "No 1 Shandore Road", cat: "other", lat: -17.3705, lng: 30.2148, note: "" },
+        { name: "Tn Harlequin Chinhoyi Town", addr: "No 28 Magamba Way", cat: "other", lat: -17.3616, lng: 30.1999, note: "" },
+        { name: "Mash Liquorama", addr: "Number 1 Beer Hall, Chinhoyi Township", cat: "other", lat: -17.3665, lng: 30.1980, note: "" },
+        { name: "Seedco 8", addr: "Seed Co Chinhoyi", cat: "other", lat: -17.3600, lng: 30.2030, note: "" },
+        { name: "Bethel Pharmacy Shellwave", addr: "No 31 Magamba Way CBD", cat: "other", lat: -17.3618, lng: 30.2006, note: "" }
+      ];
+
+      /* ---------- MAP INIT ---------- */
+      const map = L.map('businessMap', {
+        center: [-17.3645, 30.2000],
+        zoom: 14,
+        scrollWheelZoom: true
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Category colors
+      const catColors = {
+        retail: '#e67e22',
+        services: '#3498db',
+        medical: '#e74c3c',
+        manufacturing: '#2ecc71',
+        other: '#9b59b6'
+      };
+      const catLabels = {
+        retail: 'Retail',
+        services: 'Services',
+        medical: 'Medical',
+        manufacturing: 'Manufacturing',
+        other: 'Other'
+      };
+
+      // Store markers
+      let markerLayer = L.layerGroup().addTo(map);
+      let activeMarkers = [];
+      let currentFilter = 'all';
+
+      // Custom circle marker
+      function makeMarker(biz) {
+        const color = catColors[biz.cat] || '#e67e22';
+        const marker = L.circleMarker([biz.lat, biz.lng], {
+          radius: 8,
+          fillColor: color,
+          color: '#fff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9
+        });
+
+        const popupHtml = `
+          <strong>${biz.name}</strong><br>
+          <span class="popup-cat">${catLabels[biz.cat] || biz.cat}</span>
+          <span class="popup-addr">${biz.addr || 'Address not listed'}</span>
+          ${biz.note ? `<span class="popup-addr" style="color:#e67e22;">${biz.note}</span>` : ''}
+        `;
+        marker.bindPopup(popupHtml);
+        marker.bizData = biz;
+
+        marker.on('mouseover', function() {
+          this.openPopup();
+        });
+        return marker;
+      }
+
+      // Render list + markers
+      function render(filterCat) {
+        currentFilter = filterCat;
+        markerLayer.clearLayers();
+        activeMarkers = [];
+
+        const filtered = filterCat === 'all'
+          ? businesses
+          : businesses.filter(b => b.cat === filterCat);
+
+        // List
+        const listEl = document.getElementById('bizList');
+        const countEl = document.getElementById('bizCount');
+        countEl.textContent = filtered.length;
+        listEl.innerHTML = '';
+
+        filtered.forEach((biz, idx) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${biz.name}</strong><small>${biz.addr || 'Address not listed'}</small>`;
+          li.addEventListener('click', () => {
+            map.setView([biz.lat, biz.lng], 17, { animate: true });
+            // Find marker and open popup
+            const marker = activeMarkers.find(m => m.bizData.name === biz.name);
+            if (marker) marker.openPopup();
+          });
+          listEl.appendChild(li);
+
+          // Marker
+          const marker = makeMarker(biz);
+          marker.addTo(markerLayer);
+          activeMarkers.push(marker);
+        });
+      }
+
+      // Initial render
+      render('all');
+
+      // Filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          render(this.dataset.cat);
+        });
+      });
+
+      // Add a subtle "Chinhoyi" label at town centre
+      L.marker([-17.3645, 30.2000], {
+        icon: L.divIcon({
+          className: 'town-label',
+          html: '<div style="background:#1e2a3a;color:#fff;padding:0.25rem 0.7rem;border-radius:20px;font-size:0.75rem;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.2);">Chinhoyi Town Centre</div>',
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        })
+      }).addTo(map).bindPopup('<strong>Chinhoyi Town Centre</strong><br>Hub of Mashonaland West');
+
+      // Fix map sizing when section becomes visible / window resizes
+      window.addEventListener('resize', () => map.invalidateSize());
+      setTimeout(() => map.invalidateSize(), 300);
+
+    })();
+  </script>
+</body>
+</html>
