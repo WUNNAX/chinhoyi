@@ -1,585 +1,859 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chinhoyi · Zimbabwe · Business Map</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #f9fafc; color: #1e2a3a; line-height: 1.6; }
-    html { scroll-behavior: smooth; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-    section { padding: 4rem 0; }
-    h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-    h2 { font-size: 2.2rem; margin-bottom: 1.25rem; position: relative; display: inline-block; }
-    h2:after { content: ''; position: absolute; bottom: -0.6rem; left: 0; width: 70px; height: 4px; background: #e67e22; border-radius: 4px; }
-    .btn { display: inline-block; background: #e67e22; color: #fff; padding: 0.8rem 2rem; border-radius: 40px; font-weight: 600; text-decoration: none; transition: background 0.2s ease, transform 0.1s ease; box-shadow: 0 8px 16px rgba(230,126,34,0.2); border: none; cursor: pointer; }
-    .btn:hover { background: #d35400; transform: translateY(-2px); }
-    .btn-outline { background: transparent; border: 2px solid #e67e22; color: #e67e22; box-shadow: none; }
-    .btn-outline:hover { background: #e67e22; color: #fff; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zino · Chinhoyi · Agent Sales</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; background: #f9fafc; color: #1e2a3a; line-height: 1.6; }
+  html { scroll-behavior: smooth; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 2.5rem 0; }
+  h1,h2,h3,h4 { font-weight: 600; line-height: 1.2; }
+  h2 { font-size: 1.9rem; margin-bottom: 1rem; position: relative; display: inline-block; }
+  h2:after { content: ''; position: absolute; bottom: -0.5rem; left: 0; width: 60px; height: 4px; background: #e67e22; border-radius: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 0.45rem; background: #e67e22; color: #fff; padding: 0.65rem 1.4rem; border-radius: 40px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; font-size: 0.93rem; transition: background 0.2s, transform 0.1s; box-shadow: 0 6px 14px rgba(230,126,34,0.2); font-family: inherit; }
+  .btn:hover { background: #d35400; transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 2px solid #e67e22; color: #e67e22; box-shadow: none; }
+  .btn-outline:hover { background: #e67e22; color: #fff; }
+  .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.82rem; }
+  .btn-green { background: #27ae60; }
+  .btn-green:hover { background: #1e8449; }
+  .btn-gray { background: #7f8c8d; }
+  .btn-gray:hover { background: #5d6d7e; }
+  .btn-danger { background: #c0392b; }
+  .btn-danger:hover { background: #a93226; }
 
-    /* NAV */
-    .navbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); padding: 0.9rem 0; position: sticky; top: 0; z-index: 1000; }
-    .nav-container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .logo { font-size: 1.8rem; font-weight: 700; color: #1e2a3a; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-    .logo i { color: #e67e22; font-size: 2rem; }
-    .logo span { background: linear-gradient(135deg,#1e2a3a,#2c3e50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; font-weight: 500; }
-    .nav-links a { text-decoration: none; color: #1e2a3a; font-size: 1.05rem; transition: color 0.2s; padding-bottom: 0.3rem; border-bottom: 2px solid transparent; }
-    .nav-links a:hover { color: #e67e22; border-bottom-color: #e67e22; }
-    .menu-toggle { display: none; font-size: 1.8rem; background: none; border: none; color: #1e2a3a; cursor: pointer; }
+  /* NAV */
+  .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); padding: 0.8rem 0; position: sticky; top: 0; z-index: 1000; }
+  .nav-container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .logo { font-size: 1.6rem; font-weight: 700; color: #1e2a3a; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+  .logo i { color: #e67e22; font-size: 1.8rem; }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; font-weight: 500; align-items: center; flex-wrap: wrap; }
+  .nav-links a, .nav-links button { text-decoration: none; color: #1e2a3a; font-size: 0.93rem; background: none; border: none; cursor: pointer; font-family: inherit; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+  .nav-links a:hover, .nav-links button:hover { color: #e67e22; border-bottom-color: #e67e22; }
+  .menu-toggle { display: none; font-size: 1.6rem; background: none; border: none; color: #1e2a3a; cursor: pointer; }
+  .user-pill { background: #fef5e7; color: #a04000; padding: 0.3rem 0.9rem; border-radius: 30px; font-size: 0.82rem; font-weight: 600; }
 
-    /* HERO */
-    .hero { background: linear-gradient(120deg,#f0f7fa,#e3eef5); padding: 3rem 0 5rem; }
-    .hero-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
-    .hero-text { flex: 1 1 350px; }
-    .hero-text h1 { font-size: 3.2rem; font-weight: 700; color: #0b1c2b; margin-bottom: 1rem; }
-    .hero-text h1 i { color: #e67e22; font-size: 2.8rem; margin-right: 0.5rem; }
-    .hero-text p { font-size: 1.3rem; color: #2c3e50; margin-bottom: 2rem; max-width: 550px; }
-    .hero-image { flex: 1 1 300px; text-align: center; }
-    .hero-image i { background: #fff; padding: 1.5rem; border-radius: 50%; box-shadow: 0 25px 40px -10px rgba(0,0,0,0.1); color: #e67e22; font-size: 6rem; display: inline-block; }
+  /* HERO */
+  .hero { background: linear-gradient(120deg,#f0f7fa,#e3eef5); padding: 2.5rem 0 3rem; }
+  .hero-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+  .hero-text { flex: 1 1 350px; }
+  .hero-text h1 { font-size: 2.4rem; color: #0b1c2b; margin-bottom: 0.5rem; }
+  .hero-text h1 i { color: #e67e22; margin-right: 0.4rem; }
+  .hero-text p { font-size: 1.1rem; color: #2c3e50; margin-bottom: 1.3rem; max-width: 560px; }
+  .hero-badge { display: inline-block; background: #e67e22; color: #fff; padding: 0.22rem 0.85rem; border-radius: 30px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.7rem; }
+  .hero-image { flex: 1 1 240px; text-align: center; }
+  .hero-image i { background: #fff; padding: 1.3rem; border-radius: 50%; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1); color: #e67e22; font-size: 4.5rem; display: inline-block; }
 
-    /* CARDS */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 2rem; margin-top: 2rem; }
-    .card { background: #fff; padding: 2rem 1.8rem; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #eef2f6; }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 25px 40px rgba(0,0,0,0.06); }
-    .card i { font-size: 2.8rem; color: #e67e22; margin-bottom: 1.2rem; }
-    .card h3 { font-size: 1.6rem; margin-bottom: 0.8rem; }
-    .card p { color: #4a5b6b; font-size: 1rem; }
+  /* STATS */
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .stat-box { background: #fff; padding: 1.1rem; border-radius: 16px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.02); }
+  .stat-box .n { font-size: 1.6rem; font-weight: 700; color: #e67e22; }
+  .stat-box .l { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: #5d6d7e; }
 
-    /* ABOUT */
-    .about-grid { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; }
-    .about-text { flex: 1 1 300px; }
-    .about-text p { margin-bottom: 1rem; color: #2e4053; font-size: 1.1rem; }
-    .about-stats { flex: 1 1 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .stat { background: #fff; padding: 1.5rem; border-radius: 18px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.02); }
-    .stat .number { font-size: 2.4rem; font-weight: 700; color: #e67e22; }
-    .stat .label { font-size: 0.95rem; color: #5d6d7e; text-transform: uppercase; letter-spacing: 0.5px; }
+  /* CARDS / PRODUCTS */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 1.4rem; margin-top: 1.5rem; }
+  .product { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,0.04); border: 1px solid #eef2f6; display: flex; flex-direction: column; transition: transform 0.2s; }
+  .product:hover { transform: translateY(-3px); }
+  .product-img { height: 140px; background: #fef5e7; display: flex; align-items: center; justify-content: center; color: #e67e22; font-size: 2.8rem; overflow: hidden; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; }
+  .product-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+  .product-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .product-desc { font-size: 0.86rem; color: #5a6c7e; margin-bottom: 0.6rem; flex: 1; }
+  .product-price { font-size: 1.2rem; font-weight: 700; color: #1e2a3a; }
+  .product-commission { display: inline-block; background: #eaf7ef; color: #1e8449; padding: 0.15rem 0.65rem; border-radius: 12px; font-size: 0.76rem; font-weight: 700; margin: 0.4rem 0; align-self: flex-start; }
+  .product-stock { font-size: 0.78rem; color: #8a9bb0; margin-bottom: 0.6rem; }
+  .product-stock.low { color: #c0392b; font-weight: 600; }
+  .product-actions { display: flex; gap: 0.4rem; margin-top: auto; }
+  .product-actions .btn { flex: 1; justify-content: center; padding: 0.5rem 0.6rem; font-size: 0.82rem; }
 
-    /* GALLERY */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.8rem; margin-top: 2rem; }
-    .gallery-item { background: #fff; border-radius: 24px; padding: 1.8rem 1.5rem; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.02); border: 1px solid #e9edf2; transition: all 0.2s; }
-    .gallery-item i { font-size: 3rem; color: #2c3e50; margin-bottom: 1rem; background: #fef5e7; padding: 1rem; border-radius: 30px; width: fit-content; margin-left: auto; margin-right: auto; }
-    .gallery-item h4 { font-size: 1.3rem; margin-bottom: 0.6rem; font-weight: 600; }
-    .gallery-item p { color: #5a6c7e; font-size: 0.95rem; }
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
 
-    /* CAVE DETAILS */
-    .cave-details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: #fff; border-radius: 28px; padding: 2.5rem; margin-top: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.02); }
-    .cave-details h3 { font-size: 1.8rem; margin-bottom: 1rem; }
-    .cave-details ul { list-style: none; }
-    .cave-details li { margin-bottom: 0.9rem; display: flex; gap: 0.7rem; align-items: baseline; }
-    .cave-details li i { color: #e67e22; width: 1.4rem; text-align: center; }
+  /* FILTERS */
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0; align-items: center; }
+  .chip { background: #fff; border: 1px solid #e0e6ed; padding: 0.4rem 1rem; border-radius: 30px; cursor: pointer; font-size: 0.87rem; font-weight: 500; transition: all 0.15s; font-family: inherit; }
+  .chip:hover { border-color: #e67e22; color: #e67e22; }
+  .chip.active { background: #e67e22; color: #fff; border-color: #e67e22; }
+  .search-input { flex: 1; min-width: 180px; padding: 0.55rem 1rem; border: 1px solid #e0e6ed; border-radius: 30px; font-size: 0.92rem; font-family: inherit; outline: none; }
+  .search-input:focus { border-color: #e67e22; }
 
-    /* INFO CARDS */
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 2rem; margin-top: 1.5rem; }
-    .info-card { background: #fff; padding: 1.8rem; border-radius: 20px; border-left: 6px solid #e67e22; box-shadow: 0 10px 25px rgba(0,0,0,0.02); }
-    .info-card h4 { font-size: 1.25rem; margin-bottom: 0.8rem; color: #1e2a3a; }
-    .info-card p, .info-card ul { color: #3e5569; font-size: 0.98rem; }
-    .info-card ul { padding-left: 1.3rem; margin-top: 0.4rem; }
-    .info-card li { margin-bottom: 0.4rem; }
+  /* MODALS */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(10,20,30,0.65); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: #fff; border-radius: 22px; padding: 1.8rem; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+  .modal h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+  .modal .close { float: right; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #5a6c7e; }
+  .form-group { margin-bottom: 0.9rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #2c3e50; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.6rem 0.85rem; border: 1px solid #dde4ec; border-radius: 10px; font-family: inherit; font-size: 0.93rem; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #e67e22; }
+  .form-row { display: flex; gap: 0.9rem; }
+  .form-row .form-group { flex: 1; }
+  .helper { font-size: 0.78rem; color: #7f8c8d; margin-top: 0.3rem; }
 
-    /* ACCOM */
-    .accom-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .accom-card { background: #fff; border-radius: 18px; padding: 1.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #e9edf2; }
-    .accom-card h4 { font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .accom-card .rating { color: #e67e22; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
-    .accom-card .price { font-weight: 700; font-size: 1.1rem; color: #1e2a3a; }
-    .accom-card .note { font-size: 0.85rem; color: #7f8c8d; margin-top: 0.5rem; }
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid #eef2f6; }
+  th { font-weight: 600; color: #5d6d7e; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.4px; }
+  td.right, th.right { text-align: right; }
+  .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.74rem; font-weight: 700; }
+  .badge-paid { background: #eaf7ef; color: #1e8449; }
+  .badge-pending { background: #fef5e7; color: #a04000; }
+  .badge-sold { background: #eef5fb; color: #2c7bbf; }
 
-    /* GOOD TO KNOW */
-    .good-to-know { background: #fef9f0; border-radius: 24px; padding: 2.5rem; margin-top: 2rem; border: 1px solid #fdebd0; }
-    .good-to-know h3 { font-size: 1.6rem; margin-bottom: 1.2rem; color: #a04000; }
-    .good-to-know-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; }
-    .good-to-know-item { display: flex; gap: 0.8rem; align-items: flex-start; }
-    .good-to-know-item i { color: #e67e22; font-size: 1.3rem; margin-top: 0.2rem; }
+  /* DASH */
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .dash-card { background: #fff; padding: 1.2rem; border-radius: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.03); }
+  .dash-card .n { font-size: 1.6rem; font-weight: 700; color: #1e2a3a; }
+  .dash-card .l { font-size: 0.76rem; color: #5d6d7e; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 0.2rem; }
+  .dash-card.orange .n { color: #e67e22; }
+  .dash-card.green .n { color: #27ae60; }
+  .dash-card.red .n { color: #c0392b; }
 
-    /* ===== MAP SECTION ===== */
-    #map-section { background: #0f1a24; color: #fff; }
-    #map-section h2 { color: #fff; }
-    #map-section h2:after { background: #f39c12; left: 50%; transform: translateX(-50%); width: 100px; }
-    #map-section .subtitle { text-align: center; color: #b0c4d9; max-width: 650px; margin: 0 auto 2rem; font-size: 1.1rem; }
-    .map-controls { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-bottom: 1.5rem; }
-    .filter-btn { background: rgba(255,255,255,0.08); color: #e0e8f0; border: 1px solid rgba(255,255,255,0.15); padding: 0.5rem 1.3rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
-    .filter-btn:hover, .filter-btn.active { background: #e67e22; color: #fff; border-color: #e67e22; }
-    .map-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.8rem; align-items: start; }
-    .business-list { background: #1a2a38; border-radius: 20px; padding: 1.2rem; max-height: 560px; overflow-y: auto; }
-    .business-list h3 { font-size: 1.05rem; color: #e0e8f0; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
-    .business-list h3 span { font-size: 0.8rem; color: #e67e22; font-weight: 500; }
-    .business-list ul { list-style: none; }
-    .business-list li { padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.2s; border-radius: 8px; }
-    .business-list li:hover { background: rgba(230,126,34,0.15); }
-    .business-list li strong { display: block; color: #f0f4f8; font-size: 0.95rem; }
-    .business-list li small { color: #8ba3b8; font-size: 0.82rem; display: block; margin-top: 0.15rem; }
-    #businessMap { height: 560px; width: 100%; border-radius: 20px; border: 2px solid rgba(255,255,255,0.08); z-index: 1; }
-    .map-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-top: 1.2rem; font-size: 0.88rem; color: #b0c4d9; }
-    .map-legend span { display: flex; align-items: center; gap: 0.4rem; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-    .map-note { text-align: center; font-size: 0.82rem; color: #6e8499; margin-top: 1rem; }
+  .empty { text-align: center; padding: 2rem; color: #8a9bb0; }
+  .empty i { font-size: 2.2rem; color: #d5dfe8; margin-bottom: 0.6rem; display: block; }
 
-    /* CTA */
-    .cta-section { background: #1e2a3a; color: #fff; text-align: center; padding: 4rem 0; border-radius: 40px 40px 0 0; margin-top: 2rem; }
-    .cta-section h2 { color: #fff; }
-    .cta-section h2:after { background: #f39c12; left: 50%; transform: translateX(-50%); width: 100px; }
-    .cta-section p { max-width: 600px; margin: 1.5rem auto 2.5rem; font-size: 1.2rem; opacity: 0.85; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1e2a3a; color: #fff; padding: 0.75rem 1.4rem; border-radius: 40px; font-size: 0.88rem; opacity: 0; transition: all 0.3s; z-index: 3000; pointer-events: none; max-width: 90%; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer { background: #0f1a24; color: #b0c4d9; padding: 2rem 0; text-align: center; font-size: 0.95rem; }
-    footer i { color: #e67e22; margin: 0 0.2rem; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.3rem; }
 
-    /* Leaflet popup overrides */
-    .leaflet-popup-content-wrapper { border-radius: 14px; }
-    .leaflet-popup-content { font-family: system-ui, sans-serif; font-size: 0.92rem; line-height: 1.5; }
-    .leaflet-popup-content strong { color: #1e2a3a; font-size: 1rem; }
-    .leaflet-popup-content .popup-cat { display: inline-block; font-size: 0.72rem; background: #fef5e7; color: #d35400; padding: 0.15rem 0.6rem; border-radius: 20px; margin-top: 0.4rem; font-weight: 600; }
-    .leaflet-popup-content .popup-addr { color: #5a6c7e; margin-top: 0.35rem; display: block; }
+  footer { background: #0f1a24; color: #b0c4d9; padding: 1.8rem 0; text-align: center; font-size: 0.88rem; margin-top: 2rem; }
+  footer i { color: #e67e22; }
 
-    @media (max-width: 900px) {
-      .map-layout { grid-template-columns: 1fr; }
-      .business-list { max-height: 260px; }
-    }
-    @media (max-width: 768px) {
-      .nav-links { display: none; width: 100%; flex-direction: column; gap: 1rem; padding: 1.5rem 0; text-align: center; }
-      .nav-links.show { display: flex; }
-      .menu-toggle { display: block; }
-      .hero-text h1 { font-size: 2.5rem; }
-      .hero-text p { font-size: 1.1rem; }
-      h2 { font-size: 1.9rem; }
-      .about-stats { grid-template-columns: 1fr; }
-      .cave-details { grid-template-columns: 1fr; padding: 1.8rem; }
-      .good-to-know { padding: 1.8rem; }
-      .cta-section { border-radius: 30px 30px 0 0; }
-    }
-    @media (max-width: 480px) {
-      .hero-image i { font-size: 4rem; padding: 1rem; }
-      .hero-text h1 { font-size: 2.2rem; }
-      .btn { padding: 0.7rem 1.8rem; }
-    }
-  </style>
+  @media (max-width: 768px) {
+    .nav-links { display: none; width: 100%; flex-direction: column; gap: 0.6rem; padding: 1rem 0; align-items: flex-start; }
+    .nav-links.show { display: flex; }
+    .menu-toggle { display: block; }
+    .hero-text h1 { font-size: 1.9rem; }
+    .form-row { flex-direction: column; gap: 0; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#" class="logo"><i class="fas fa-map-pin"></i><span>Chinhoyi</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#discover">Discover</a></li>
-        <li><a href="#attractions">Attractions</a></li>
-        <li><a href="#travel">Travel</a></li>
-        <li><a href="#map-section">Business Map</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<!-- NAV -->
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="#" class="logo"><i class="fas fa-store"></i> Zino</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#catalog" onclick="showView('catalog',event)">Catalog</a></li>
+      <li><a href="#sales" onclick="showView('sales',event)">Sales Board</a></li>
+      <li><a href="#my" onclick="showView('my',event)">My Commission</a></li>
+      <li><a href="#owner" onclick="showView('owner',event)">Owner</a></li>
+      <li id="navUser"></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge"><i class="fas fa-map-pin"></i> Chinhoyi · Live</span>
+        <h1><i class="fas fa-store"></i> Zino Agent Sales</h1>
+        <p>Sell what's in the catalog. Every product pays its own cash commission. Log a sale, get paid in cash.</p>
+        <button class="btn" onclick="showView('catalog')"><i class="fas fa-list"></i> Browse catalog</button>
+        <a href="#my" class="btn btn-outline" style="margin-left:0.4rem;" onclick="showView('my',event)">My commission</a>
+      </div>
+      <div class="hero-image"><i class="fas fa-hand-holding-dollar"></i></div>
     </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <div class="container hero-content">
-        <div class="hero-text">
-          <h1><i class="fas fa-location-dot"></i> Chinhoyi</h1>
-          <p>Heart of Mashonaland West · Gateway to the Caves & adventure.</p>
-          <a href="#discover" class="btn">Explore</a>
-        </div>
-        <div class="hero-image"><i class="fas fa-mountain-sun"></i></div>
-      </div>
-    </section>
-
-    <!-- DISCOVER -->
-    <section id="discover">
-      <div class="container">
-        <h2>Why Chinhoyi?</h2>
-        <div class="cards">
-          <div class="card"><i class="fas fa-water"></i><h3>Chinhoyi Caves</h3><p>Famous for the cobalt-blue Sleeping Pool and fascinating limestone formations.</p></div>
-          <div class="card"><i class="fas fa-utensils"></i><h3>Local Flavor</h3><p>Enjoy traditional dishes, fresh produce, and warm Zimbabwean hospitality.</p></div>
-          <div class="card"><i class="fas fa-hiking"></i><h3>Adventure</h3><p>Hiking, cave exploration, and scenic views of the surrounding landscape.</p></div>
-          <div class="card"><i class="fas fa-landmark"></i><h3>History & Culture</h3><p>Rich heritage, nearby rock art, and a community with deep roots.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section style="background:#f2f6fa;">
-      <div class="container">
-        <h2>About Chinhoyi</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p><strong>Chinhoyi</strong> is a town in northern Zimbabwe, the capital of Mashonaland West Province, about 117 km northwest of Harare along the main road to Zambia.</p>
-            <p>Best known for the stunning <strong>Chinhoyi Caves</strong> — a national monument — the town is a hub for tourism, agriculture, and commerce.</p>
-            <p>The name <strong>"Chinhoyi"</strong> comes from a local chief who defeated the outlaw Nyamakwere. The colonial name "Sinoia" was later abandoned.</p>
-            <p>On <strong>28 April 1966</strong>, the Battle of Sinoia became the first engagement of Zimbabwe's liberation war. The Chinhoyi Seven Heroes Monument stands less than a kilometre from the town centre on the Chirundu road.</p>
-          </div>
-          <div class="about-stats">
-            <div class="stat"><div class="number">~80k</div><div class="label">Population</div></div>
-            <div class="stat"><div class="number">117 km</div><div class="label">from Harare</div></div>
-            <div class="stat"><div class="number">1,200 m</div><div class="label">Elevation</div></div>
-            <div class="stat"><div class="number">1966</div><div class="label">Liberation War</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ATTRACTIONS -->
-    <section id="attractions">
-      <div class="container">
-        <h2>Top Attractions</h2>
-        <div class="gallery-grid">
-          <div class="gallery-item"><i class="fas fa-water"></i><h4>Chinhoyi Caves</h4><p>Sleeping Pool, bat caves, and mystical blue water.</p></div>
-          <div class="gallery-item"><i class="fas fa-tree"></i><h4>Mana Pools (day trip)</h4><p>Wildlife and Unesco site nearby (seasonal access).</p></div>
-          <div class="gallery-item"><i class="fas fa-museum"></i><h4>Chinhoyi Museum</h4><p>Local history, geology, and cultural artifacts.</p></div>
-          <div class="gallery-item"><i class="fas fa-church"></i><h4>St. Peter's Church</h4><p>Historic mission church and serene grounds.</p></div>
-          <div class="gallery-item"><i class="fas fa-store"></i><h4>Morning Market</h4><p>Fresh produce and daily goods, authentic provincial atmosphere.</p></div>
-          <div class="gallery-item"><i class="fas fa-seedling"></i><h4>Farm Trails</h4><p>Sugarcane and corn farms offer walking and birdwatching.</p></div>
-          <div class="gallery-item"><i class="fas fa-monument"></i><h4>Chinhoyi Seven Heroes Monument</h4><p>Open-air museum honouring the liberation war.</p></div>
-          <div class="gallery-item"><i class="fas fa-info-circle"></i><h4>Interpretation Centre</h4><p>Cave geology, local legends, and conservation display.</p></div>
-        </div>
-
-        <div class="cave-details">
-          <div>
-            <h3>Chinhoyi Caves · Deep Dive</h3>
-            <ul>
-              <li><i class="fas fa-ruler-vertical"></i> Depth: over 171 m (ZimParks official), some sources say 80 m+</li>
-              <li><i class="fas fa-temperature-low"></i> Water temperature: around 22°C year-round</li>
-              <li><i class="fas fa-clock"></i> Best viewing: around noon when sunlight shines directly into the pool</li>
-              <li><i class="fas fa-ticket-alt"></i> Entry fee: approx. US$10–15 for foreigners</li>
-              <li><i class="fas fa-user-tie"></i> Dark Cave guided tour: ~45 min, guide tip ~US$2–5</li>
-              <li><i class="fas fa-walking"></i> Park trails: short trails through msasa woodland, ~1 hr</li>
-              <li><i class="fas fa-hourglass-half"></i> Suggested duration: 2–3 hours</li>
-            </ul>
-          </div>
-          <div>
-            <h3>History & Sacredness</h3>
-            <ul>
-              <li><i class="fas fa-history"></i> Used by the Shona people as grain storage and refuge since the 16th century</li>
-              <li><i class="fas fa-book"></i> In 1830, the Angoni tribe threw victims into the cave</li>
-              <li><i class="fas fa-pray"></i> Still a site for spirit mediums — respect ceremonies when encountered</li>
-              <li><i class="fas fa-landmark"></i> National Monument status</li>
-              <li><i class="fas fa-users"></i> Sacred to local communities</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRAVEL ESSENTIALS -->
-    <section id="travel" style="background:#f2f6fa;">
-      <div class="container">
-        <h2>Travel Essentials</h2>
-        <div class="info-grid">
-          <div class="info-card">
-            <h4><i class="fas fa-car" style="margin-right:0.5rem;"></i> Getting There</h4>
-            <ul>
-              <li><strong>Distance:</strong> ~117 km from Harare</li>
-              <li><strong>Drive time:</strong> ~1 hr 35 min via A1 highway</li>
-              <li><strong>Public transport:</strong> Shared minibuses or taxis</li>
-              <li><strong>Getting around:</strong> Town centre is compact and walkable</li>
-            </ul>
-          </div>
-          <div class="info-card">
-            <h4><i class="fas fa-calendar-alt" style="margin-right:0.5rem;"></i> Best Time to Visit</h4>
-            <ul>
-              <li><strong>Best months:</strong> May–October (dry season)</li>
-              <li><strong>Ideal:</strong> April–October</li>
-              <li><strong>Rainy season:</strong> November–March</li>
-              <li><strong>Temperature:</strong> Avg high 28°C; low ~11°C in June/July</li>
-            </ul>
-          </div>
-          <div class="info-card">
-            <h4><i class="fas fa-money-bill-wave" style="margin-right:0.5rem;"></i> Money & Power</h4>
-            <ul>
-              <li><strong>Currency:</strong> Bring small US dollar cash — do not rely on cards</li>
-              <li><strong>Power:</strong> Outages are frequent and may last a long time</li>
-              <li><strong>Health:</strong> Do not enter rivers or reservoirs — schistosomiasis risk</li>
-            </ul>
-          </div>
-        </div>
-
-        <h3 style="font-size:1.8rem; margin-top:3rem; margin-bottom:0.5rem;">Where to Stay</h3>
-        <div class="accom-grid">
-          <div class="accom-card"><h4>The Woodlands Retreat</h4><div class="rating">★ 9.4/10</div><div class="price">~CA$72 / night</div><div class="note">Top-rated, comfortable</div></div>
-          <div class="accom-card"><h4>The View Luxury Guest House</h4><div class="rating">★ Good reviews</div><div class="price">~CA$41 / night</div><div class="note">Great value</div></div>
-          <div class="accom-card"><h4>Orange Grove Motel</h4><div class="rating" style="color:#c0392b;">★ 2/10</div><div class="price">—</div><div class="note">Poor reviews — not recommended</div></div>
-          <div class="accom-card"><h4>Chinhoyi Caves Campsite</h4><div class="rating">★ Budget</div><div class="price">Low cost</div><div class="note">Recreational park camping</div></div>
-        </div>
-
-        <div class="good-to-know">
-          <h3><i class="fas fa-lightbulb" style="margin-right:0.6rem;"></i> Good to Know</h3>
-          <div class="good-to-know-grid">
-            <div class="good-to-know-item"><i class="fas fa-city"></i><div><strong>Working town:</strong> Limited nightlife — mainly beer halls and student bars.</div></div>
-            <div class="good-to-know-item"><i class="fas fa-bed"></i><div><strong>Stopover, not long stay:</strong> Suitable as a one-night stopover.</div></div>
-            <div class="good-to-know-item"><i class="fas fa-star"></i><div><strong>Choose carefully:</strong> Some hotels have poor reviews (Orange Grove Motel 2/10).</div></div>
-            <div class="good-to-know-item"><i class="fas fa-hand-holding-heart"></i><div><strong>Respect local customs:</strong> The caves are sacred — be respectful during ceremonies.</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== NEW: INTERACTIVE BUSINESS MAP ========== -->
-    <section id="map-section">
-      <div class="container">
-        <h2 style="text-align:center; display:block;">Chinhoyi Business Map</h2>
-        <p class="subtitle">Explore businesses across Chinhoyi. Filter by category or click a name to zoom in. <em>Approximate positions based on known addresses and town layout.</em></p>
-
-        <div class="map-controls" id="mapControls">
-          <button class="filter-btn active" data-cat="all">All</button>
-          <button class="filter-btn" data-cat="retail">Retail</button>
-          <button class="filter-btn" data-cat="services">Services</button>
-          <button class="filter-btn" data-cat="medical">Medical</button>
-          <button class="filter-btn" data-cat="manufacturing">Manufacturing</button>
-          <button class="filter-btn" data-cat="other">Other</button>
-        </div>
-
-        <div class="map-layout">
-          <aside class="business-list">
-            <h3>Businesses <span id="bizCount">0</span></h3>
-            <ul id="bizList"></ul>
-          </aside>
-          <div id="businessMap"></div>
-        </div>
-
-        <div class="map-legend">
-          <span><span class="legend-dot" style="background:#e67e22;"></span> Retail</span>
-          <span><span class="legend-dot" style="background:#3498db;"></span> Services</span>
-          <span><span class="legend-dot" style="background:#e74c3c;"></span> Medical</span>
-          <span><span class="legend-dot" style="background:#2ecc71;"></span> Manufacturing</span>
-          <span><span class="legend-dot" style="background:#9b59b6;"></span> Other</span>
-        </div>
-        <p class="map-note">Coordinates are approximate — derived from Plus Codes, street addresses and known town layout. Zoom in to verify.</p>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section id="contact" class="cta-section">
-      <div class="container">
-        <h2>Plan Your Visit</h2>
-        <p>Chinhoyi welcomes you. Whether for a day trip or a longer stay, discover the warmth and wonder of Zimbabwe's Mashonaland West.</p>
-        <a href="#" class="btn btn-outline" style="border-color:#e67e22; color:#e67e22; background:transparent;">Get in touch</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
     <div class="container">
-      <p><i class="fas fa-map-pin"></i> Chinhoyi · Mashonaland West · Zimbabwe</p>
-      <p style="margin-top:0.6rem; font-size:0.85rem;">&copy; 2025 · Discover Chinhoyi · Map data © OpenStreetMap contributors</p>
+      <div class="stats-bar" id="heroStats"></div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    (function() {
-      /* ---------- Mobile menu ---------- */
-      const toggleBtn = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
-      if (toggleBtn && navLinks) {
-        toggleBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          navLinks.classList.toggle('show');
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => navLinks.classList.remove('show'));
-        });
-      }
+  <!-- CATALOG VIEW (what sellers sell) -->
+  <section id="view-catalog" class="view active">
+    <div class="container">
+      <h2>Catalog</h2>
+      <p style="color:#5a6c7e; margin-bottom:0.4rem;">What the owner has for sale. Log a sale and your commission is added instantly.</p>
+      <div class="filters">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search products...">
+        <div id="categoryChips" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+    </div>
+  </section>
 
-      /* ---------- BUSINESS DATA ----------
-         Coordinates are approximate, based on Plus Codes (decoded), street layout
-         and known Chinhoyi geography. Town centre ≈ -17.3667, 30.2000
-      */
-      const businesses = [
-        // ---- RETAIL ----
-        { name: "OK Chinhoyi", addr: "J5QR+QRW, A1, Chinhoyi", cat: "retail", lat: -17.3531, lng: 30.1972, note: "Open 07:30–18:00" },
-        { name: "Zimbiti Building", addr: "J54J+842, Chinhoyi", cat: "retail", lat: -17.3682, lng: 30.1985, note: "" },
-        { name: "Dr Siami Complex", addr: "Chinhoyi", cat: "retail", lat: -17.3630, lng: 30.2040, note: "" },
-        { name: "Empire 263 Entertainment", addr: "J5RW+F2X, Chinhoyi", cat: "retail", lat: -17.3535, lng: 30.2068, note: "Open 07:00–17:00" },
-        { name: "Greens Mini Market", addr: "4445 Coldstream, Chinhoyi", cat: "retail", lat: -17.3695, lng: 30.2120, note: "" },
-        { name: "Gains Cash And Carry", addr: "9495 J Tongogara Road, Chinhoyi", cat: "retail", lat: -17.3640, lng: 30.2010, note: "" },
-        { name: "TM Supermarket Chinhoyi 2", addr: "Independence Way, Chinhoyi", cat: "retail", lat: -17.3655, lng: 30.1995, note: "" },
-        { name: "N. Richards Wholesalers", addr: "Stand 41, Masonic Lane, Chinhoyi", cat: "retail", lat: -17.3625, lng: 30.2005, note: "Mon–Fri 08:00–17:00, Sat–Sun 08:00–13:00" },
-        { name: "Farm And City Chinhoyi", addr: "Cnr Magamba & R Mugabe Way, Chinhoyi", cat: "retail", lat: -17.3610, lng: 30.1980, note: "" },
-        { name: "Ram Retail Chinhoyi", addr: "Cnr Chirundu & Mhangura Rd, Chinhoyi", cat: "retail", lat: -17.3585, lng: 30.1940, note: "" },
-        { name: "Metro Peech Chinhoyi", addr: "Chinhoyi", cat: "retail", lat: -17.3660, lng: 30.2030, note: "" },
-        { name: "Packzone Marondera", addr: "Shop 1 Old Chinhoyi Hotel, Chinhoyi", cat: "retail", lat: -17.3645, lng: 30.1990, note: "" },
-        { name: "J Triple M Enterprises", addr: "Shop 14 Altra Mall, Stand 7 Magamba Way, Chinhoyi", cat: "retail", lat: -17.3615, lng: 30.1995, note: "" },
-        { name: "Power Sales", addr: "Shop 28 Magamba Way, Chinhoyi", cat: "retail", lat: -17.3612, lng: 30.2000, note: "" },
-        { name: "Hoped", addr: "J53G+J9R, Chinhoyi", cat: "retail", lat: -17.3690, lng: 30.1950, note: "Open 08:00–18:00" },
-        { name: "Pfungwa Dzakanaka Shopping Centre", addr: "J56Q+QFW, Chinhoyi", cat: "retail", lat: -17.3670, lng: 30.2075, note: "Open 08:00–20:00" },
-        { name: "Ruvimbo Christos Business Center", addr: "J57J+MRG, Chinhoyi", cat: "retail", lat: -17.3660, lng: 30.2090, note: "" },
+  <!-- SALES BOARD -->
+  <section id="view-sales" class="view">
+    <div class="container">
+      <h2>Sales Board</h2>
+      <p style="color:#5a6c7e; margin-bottom:1rem;">Everything that's been sold. Commission is paid in cash — Owner marks as paid.</p>
+      <div id="salesTable"></div>
+    </div>
+  </section>
 
-        // ---- SERVICES (Telecom / Banking / Fuel) ----
-        { name: "Econet Shop Chinhoyi", addr: "Chinhoyi CBD", cat: "services", lat: -17.3635, lng: 30.2005, note: "" },
-        { name: "Econet Chinhoyi Gadzema", addr: "Gadzema Bus Terminus", cat: "services", lat: -17.3590, lng: 30.1965, note: "" },
-        { name: "Econet Chinhoyi", addr: "Chinhoyi Town Bus Terminus", cat: "services", lat: -17.3648, lng: 30.1992, note: "" },
-        { name: "Econet Mini Shop Chinhoyi Town", addr: "Chinhoyi Town Bus Terminus", cat: "services", lat: -17.3648, lng: 30.1994, note: "" },
-        { name: "Econet Shop Weph Commercial", addr: "Gadzema Bus Stop", cat: "services", lat: -17.3592, lng: 30.1960, note: "" },
-        { name: "Econet Shop Teshio Chinhoyi", addr: "No 2 Stand 470 Magamba Way, Chinhoyi", cat: "services", lat: -17.3608, lng: 30.1992, note: "" },
-        { name: "Telecel", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3630, lng: 30.2015, note: "OpenStreetMap data" },
-        { name: "ZB Bank", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3632, lng: 30.2018, note: "OpenStreetMap data" },
-        { name: "Falcon (Fuel)", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3628, lng: 30.2012, note: "OpenStreetMap data" },
-        { name: "Kimron Dry Cleaners", addr: "Near Mahogani Close, Chinhoyi CBD", cat: "services", lat: -17.3633, lng: 30.2020, note: "OpenStreetMap data" },
+  <!-- MY COMMISSION (per seller) -->
+  <section id="view-my" class="view">
+    <div class="container">
+      <h2>My Commission</h2>
+      <div id="myHeader" style="margin-bottom:1rem;"></div>
+      <div class="dash-grid" id="myStats"></div>
+      <h3 style="margin-bottom:0.8rem;">My Sales</h3>
+      <div id="mySalesTable"></div>
+    </div>
+  </section>
 
-        // ---- MEDICAL ----
-        { name: "Dr T. Mutungamiri (Ophthalmologist)", addr: "Chinhoyi Eye Centre, 10 Magamba Way, CBZ Building", cat: "medical", lat: -17.3620, lng: 30.1998, note: "+263718685315" },
-        { name: "Dr Maponga (Maponga Surgery)", addr: "15219 Industrial Site, Chinhoyi", cat: "medical", lat: -17.3575, lng: 30.2050, note: "+263 77 261 4247" },
-        { name: "Dr Chitambo Surgery", addr: "8 Stand 261A Commercial Street, Chinhoyi", cat: "medical", lat: -17.3640, lng: 30.2008, note: "0712215643 / 0773401530" },
-        { name: "Dr Mataruse Surgery", addr: "Beverly Medical Centre, 10 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3622, lng: 30.2002, note: "263712407566" },
-        { name: "PSMI Medical Clinic – Chinhoyi", addr: "258 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3642, lng: 30.2005, note: "263772424126" },
-        { name: "Dr Mhongovoyo Surgery", addr: "Stand 11564 Gadzema Township, Chinhoyi", cat: "medical", lat: -17.3588, lng: 30.1975, note: "263772702895" },
-        { name: "PSP Chinhoyi Pharmacy", addr: "258 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3641, lng: 30.2006, note: "263772427320" },
-        { name: "PSMI Laboratories Chinhoyi", addr: "Croswill Lab, 9 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3620, lng: 30.2000, note: "26367225473" },
-        { name: "Good Shepherd Pharmacy", addr: "260 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3643, lng: 30.2007, note: "772627207" },
-        { name: "Chinhoyi Provincial Hospital (Radiology)", addr: "1 Shandore Drive, Cold Stream, Chinhoyi", cat: "medical", lat: -17.3705, lng: 30.2150, note: "0712045648" },
-        { name: "Olive Physiotherapy Clinic", addr: "264 Commercial Street, Chinhoyi", cat: "medical", lat: -17.3644, lng: 30.2009, note: "0775532908" },
-        { name: "Natpharm – Chinhoyi", addr: "Chinhoyi Provincial Hospital, A1, Chinhoyi", cat: "medical", lat: -17.3700, lng: 30.2140, note: "+263 67 2124451" },
-        { name: "Bethel Pharmacy", addr: "31 Magamba Way, Chinhoyi", cat: "medical", lat: -17.3618, lng: 30.2005, note: "+263 67 2121514" },
-        { name: "Passion Pharmacy", addr: "Haydon Park Zvimba, 671, Chinhoyi", cat: "medical", lat: -17.3750, lng: 30.2200, note: "" },
+  <!-- OWNER VIEW -->
+  <section id="view-owner" class="view">
+    <div class="container">
+      <div class="section-head">
+        <h2>Owner Dashboard</h2>
+        <button class="btn btn-sm" onclick="openProductModal()"><i class="fas fa-plus"></i> Add product</button>
+      </div>
+      <p style="color:#5a6c7e; margin-bottom:1rem;">Manage products and pay cash commissions.</p>
+      <div class="dash-grid" id="ownerStats"></div>
+      <h3 style="margin:1.5rem 0 0.8rem;">Products</h3>
+      <div id="ownerProducts"></div>
+      <h3 style="margin:1.5rem 0 0.8rem;">Commission Payouts</h3>
+      <div id="ownerPayouts"></div>
+    </div>
+  </section>
+</main>
 
-        // ---- MANUFACTURING ----
-        { name: "Alaska Dolomite (Pvt) Ltd", addr: "1 Sanyati Road, Opposite The Chinhoyi Caves", cat: "manufacturing", lat: -17.3560, lng: 30.1880, note: "Mon–Fri 07:00–16:30, Sat–Sun closed" },
+<footer>
+  <div class="container">
+    <p><i class="fas fa-store"></i> Zino · Chinhoyi Agent Sales · Mashonaland West, Zimbabwe</p>
+    <p style="margin-top:0.4rem; font-size:0.8rem;">&copy; 2025 Zino · Cash commission per product · Demo prototype</p>
+  </div>
+</footer>
 
-        // ---- OTHER (from Steward Bank merchant list) ----
-        { name: "Tm Chinhoyi North", addr: "45 Magamba Way", cat: "other", lat: -17.3614, lng: 30.1998, note: "" },
-        { name: "Teshio Trading", addr: "470 Magamba Way", cat: "other", lat: -17.3608, lng: 30.1992, note: "" },
-        { name: "Chunizee Pvt Ltd Chinhoyi", addr: "48 Magamba Way", cat: "other", lat: -17.3613, lng: 30.1997, note: "" },
-        { name: "Mashonaland Turf Club", addr: "5351 Midway Road", cat: "other", lat: -17.3800, lng: 30.1900, note: "" },
-        { name: "Chinenyanga Corporation Food Paradise", addr: "5400 Institutional Stands", cat: "other", lat: -17.3680, lng: 30.2100, note: "" },
-        { name: "Cut Hotel Take Away", addr: "86 Fernlea Farm", cat: "other", lat: -17.3720, lng: 30.1850, note: "" },
-        { name: "Front Office", addr: "86 Fernlea Farm", cat: "other", lat: -17.3722, lng: 30.1852, note: "" },
-        { name: "Swift Chinhoyi", addr: "96 Josiah Tongogara", cat: "other", lat: -17.3642, lng: 30.2012, note: "" },
-        { name: "Kopje Spare Parts Distributors", addr: "Chinhoyi Branch", cat: "other", lat: -17.3650, lng: 30.2020, note: "" },
-        { name: "Pg Timbers Chinhoyi", addr: "Gadzema Rd", cat: "other", lat: -17.3595, lng: 30.1968, note: "" },
-        { name: "Chinhoyi Provincial", addr: "No 1 Shandore Road", cat: "other", lat: -17.3705, lng: 30.2148, note: "" },
-        { name: "Tn Harlequin Chinhoyi Town", addr: "No 28 Magamba Way", cat: "other", lat: -17.3616, lng: 30.1999, note: "" },
-        { name: "Mash Liquorama", addr: "Number 1 Beer Hall, Chinhoyi Township", cat: "other", lat: -17.3665, lng: 30.1980, note: "" },
-        { name: "Seedco 8", addr: "Seed Co Chinhoyi", cat: "other", lat: -17.3600, lng: 30.2030, note: "" },
-        { name: "Bethel Pharmacy Shellwave", addr: "No 31 Magamba Way CBD", cat: "other", lat: -17.3618, lng: 30.2006, note: "" }
-      ];
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <h3>Who are you?</h3>
+    <p style="color:#5a6c7e; font-size:0.9rem; margin-bottom:1rem;">Enter your name and phone — no password. Saved on this phone only.</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="loginName" required placeholder="e.g. Tendai M.">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" id="loginPhone" required placeholder="+263 7...">
+      </div>
+      <button type="submit" class="btn" style="width:100%; justify-content:center;"><i class="fas fa-sign-in-alt"></i> Continue as seller</button>
+    </form>
+    <div style="margin-top:0.8rem; text-align:center; font-size:0.85rem;">
+      <button class="btn btn-outline btn-sm" onclick="loginAsOwner()">I'm the owner</button>
+    </div>
+  </div>
+</div>
 
-      /* ---------- MAP INIT ---------- */
-      const map = L.map('businessMap', {
-        center: [-17.3645, 30.2000],
-        zoom: 14,
-        scrollWheelZoom: true
-      });
+<!-- PRODUCT MODAL (owner) -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="close" onclick="closeProductModal()">&times;</button>
+    <h3 id="productModalTitle">Add product</h3>
+    <form id="productForm">
+      <input type="hidden" id="pId">
+      <div class="form-group">
+        <label>Product name</label>
+        <input type="text" id="pName" required placeholder="e.g. Dog feed (10kg)">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price (USD)</label>
+          <input type="number" id="pPrice" required min="0.01" step="0.01" placeholder="15">
+        </div>
+        <div class="form-group">
+          <label>Commission per sale (USD cash)</label>
+          <input type="number" id="pCommission" required min="0.01" step="0.01" placeholder="2">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="pStock" required min="0" step="1" placeholder="50">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="pCategory" required>
+            <option value="">Choose...</option>
+            <option>Dog Feed</option>
+            <option>Imported Cars</option>
+            <option>Farm Produce</option>
+            <option>Electronics</option>
+            <option>Furniture</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="pDesc" rows="2" required placeholder="Short description..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Photo URL (optional)</label>
+        <input type="url" id="pImage" placeholder="https://...">
+      </div>
+      <div class="helper" style="margin-bottom:0.8rem;">Commission is paid to the seller in <strong>cash</strong> when the sale is settled.</div>
+      <button type="submit" class="btn" style="width:100%; justify-content:center;"><i class="fas fa-check"></i> Save product</button>
+    </form>
+  </div>
+</div>
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
-      }).addTo(map);
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="sellModal">
+  <div class="modal">
+    <button class="close" onclick="closeSellModal()">&times;</button>
+    <h3>Log a sale</h3>
+    <div id="sellDetails" style="margin-bottom:1rem;"></div>
+    <form id="sellForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="sQty" value="1" min="1" step="1" required>
+        </div>
+        <div class="form-group">
+          <label>Buyer name (optional)</label>
+          <input type="text" id="sBuyer" placeholder="Walk-in">
+        </div>
+      </div>
+      <div class="helper" id="sellCommissionPreview" style="margin-bottom:0.9rem;"></div>
+      <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;"><i class="fas fa-check"></i> Confirm sale</button>
+    </form>
+  </div>
+</div>
 
-      // Category colors
-      const catColors = {
-        retail: '#e67e22',
-        services: '#3498db',
-        medical: '#e74c3c',
-        manufacturing: '#2ecc71',
-        other: '#9b59b6'
-      };
-      const catLabels = {
-        retail: 'Retail',
-        services: 'Services',
-        medical: 'Medical',
-        manufacturing: 'Manufacturing',
-        other: 'Other'
-      };
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
-      // Store markers
-      let markerLayer = L.layerGroup().addTo(map);
-      let activeMarkers = [];
-      let currentFilter = 'all';
+<script>
+/* =========================================================
+   ZINO AGENT SALES — localStorage prototype
+   - Owner lists products with per-product cash commission
+   - Sellers log in (name + phone), log sales, see commission
+   - Owner marks commissions as "paid cash"
+   - Chinhoyi only
+   ========================================================= */
 
-      // Custom circle marker
-      function makeMarker(biz) {
-        const color = catColors[biz.cat] || '#e67e22';
-        const marker = L.circleMarker([biz.lat, biz.lng], {
-          radius: 8,
-          fillColor: color,
-          color: '#fff',
-          weight: 2,
-          opacity: 1,
-          fillOpacity: 0.9
-        });
+const STORAGE_KEY = 'zino_agent_sales_v1';
+const OWNER_KEY = 'zino_owner_session';
+const SELLER_KEY = 'zino_seller_session';
 
-        const popupHtml = `
-          <strong>${biz.name}</strong><br>
-          <span class="popup-cat">${catLabels[biz.cat] || biz.cat}</span>
-          <span class="popup-addr">${biz.addr || 'Address not listed'}</span>
-          ${biz.note ? `<span class="popup-addr" style="color:#e67e22;">${biz.note}</span>` : ''}
-        `;
-        marker.bindPopup(popupHtml);
-        marker.bizData = biz;
+let state = {
+  products: [],   // {id,name,price,commission,stock,category,desc,image,createdAt}
+  sales: [],      // {id,productId,productName,price,commission,qty,totalPrice,totalCommission,sellerName,sellerPhone,buyer,status:'paid'|'pending',createdAt,paidAt}
+  owner: { name: 'Owner', phone: '' } // simple owner marker
+};
 
-        marker.on('mouseover', function() {
-          this.openPopup();
-        });
-        return marker;
-      }
+let currentUser = null; // {role:'owner'} or {role:'seller', name, phone}
+let currentCategory = 'All';
+let currentSearch = '';
 
-      // Render list + markers
-      function render(filterCat) {
-        currentFilter = filterCat;
-        markerLayer.clearLayers();
-        activeMarkers = [];
+// ---------- STORAGE ----------
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch(e) { console.warn(e); }
+  try {
+    const o = localStorage.getItem(OWNER_KEY);
+    if (o === '1') currentUser = { role: 'owner' };
+    const s = localStorage.getItem(SELLER_KEY);
+    if (s) currentUser = { role: 'seller', ...JSON.parse(s) };
+  } catch(e) {}
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-        const filtered = filterCat === 'all'
-          ? businesses
-          : businesses.filter(b => b.cat === filterCat);
+// ---------- HELPERS ----------
+function money(n) { return 'US$' + Number(n).toFixed(2); }
+function uid() { return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => t.classList.remove('show'), 2300);
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
 
-        // List
-        const listEl = document.getElementById('bizList');
-        const countEl = document.getElementById('bizCount');
-        countEl.textContent = filtered.length;
-        listEl.innerHTML = '';
+// ---------- SEED (optional demo data if empty) ----------
+function seedIfEmpty() {
+  if (state.products.length > 0 || state.sales.length > 0) return;
+  state.products = [
+    { id: uid(), name: 'Dog feed (10kg)', price: 15, commission: 2, stock: 50, category: 'Dog Feed', desc: 'Quality dry dog feed, 10kg bag.', image: '', createdAt: new Date().toISOString() },
+    { id: uid(), name: 'Dog feed (25kg)', price: 32, commission: 4, stock: 30, category: 'Dog Feed', desc: 'Bulk 25kg bag — best value.', image: '', createdAt: new Date().toISOString() },
+    { id: uid(), name: 'Imported Toyota Hilux (2018)', price: 18000, commission: 200, stock: 1, category: 'Imported Cars', desc: 'Low mileage, imported, papers clean.', image: '', createdAt: new Date().toISOString() },
+    { id: uid(), name: 'Imported Honda Fit (2015)', price: 6500, commission: 100, stock: 1, category: 'Imported Cars', desc: 'Fuel efficient, good condition.', image: '', createdAt: new Date().toISOString() },
+    { id: uid(), name: 'Maize 50kg', price: 22, commission: 1.5, stock: 100, category: 'Farm Produce', desc: 'Fresh maize, 50kg bag.', image: '', createdAt: new Date().toISOString() }
+  ];
+  saveState();
+}
 
-        filtered.forEach((biz, idx) => {
-          const li = document.createElement('li');
-          li.innerHTML = `<strong>${biz.name}</strong><small>${biz.addr || 'Address not listed'}</small>`;
-          li.addEventListener('click', () => {
-            map.setView([biz.lat, biz.lng], 17, { animate: true });
-            // Find marker and open popup
-            const marker = activeMarkers.find(m => m.bizData.name === biz.name);
-            if (marker) marker.openPopup();
-          });
-          listEl.appendChild(li);
+// ---------- LOGIN ----------
+function showLoginIfNeeded() {
+  if (!currentUser) {
+    document.getElementById('loginModal').classList.add('show');
+  } else {
+    document.getElementById('loginModal').classList.remove('show');
+  }
+  renderNavUser();
+}
+function renderNavUser() {
+  const el = document.getElementById('navUser');
+  if (!currentUser) {
+    el.innerHTML = `<button onclick="openLogin()" class="btn btn-sm"><i class="fas fa-sign-in-alt"></i> Sign in</button>`;
+  } else if (currentUser.role === 'owner') {
+    el.innerHTML = `<span class="user-pill"><i class="fas fa-crown"></i> Owner</span> <button onclick="logout()" style="font-size:0.8rem; text-decoration:underline;">logout</button>`;
+  } else {
+    el.innerHTML = `<span class="user-pill"><i class="fas fa-user"></i> ${escapeHtml(currentUser.name)}</span> <button onclick="logout()" style="font-size:0.8rem; text-decoration:underline;">logout</button>`;
+  }
+}
+function openLogin() {
+  document.getElementById('loginModal').classList.add('show');
+}
+function logout() {
+  localStorage.removeItem(OWNER_KEY);
+  localStorage.removeItem(SELLER_KEY);
+  currentUser = null;
+  renderNavUser();
+  showLoginIfNeeded();
+  toast('Signed out');
+}
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('loginName').value.trim();
+  const phone = document.getElementById('loginPhone').value.trim();
+  if (!name || !phone) return;
+  currentUser = { role: 'seller', name, phone };
+  localStorage.setItem(SELLER_KEY, JSON.stringify({ name, phone }));
+  document.getElementById('loginModal').classList.remove('show');
+  renderNavUser();
+  renderAll();
+  toast(`Welcome, ${name}!`);
+});
+function loginAsOwner() {
+  currentUser = { role: 'owner' };
+  localStorage.setItem(OWNER_KEY, '1');
+  document.getElementById('loginModal').classList.remove('show');
+  renderNavUser();
+  renderAll();
+  showView('owner');
+  toast('Signed in as Owner');
+}
 
-          // Marker
-          const marker = makeMarker(biz);
-          marker.addTo(markerLayer);
-          activeMarkers.push(marker);
-        });
-      }
+// ---------- VIEWS ----------
+function showView(name, e) {
+  if (e) e.preventDefault();
+  if (!currentUser) { showLoginIfNeeded(); return; }
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchView(name, e) { showView(name, e); }
 
-      // Initial render
-      render('all');
+// ---------- RENDER: HERO STATS ----------
+function renderHeroStats() {
+  const live = state.products.filter(p => p.stock > 0).length;
+  const sold = state.sales.length;
+  const pending = state.sales.filter(s => s.status === 'pending').length;
+  const paidCash = state.sales.filter(s => s.status === 'paid').reduce((a,s) => a + s.totalCommission, 0);
+  document.getElementById('heroStats').innerHTML = `
+    <div class="stat-box"><div class="n">${live}</div><div class="l">Products live</div></div>
+    <div class="stat-box"><div class="n">${sold}</div><div class="l">Sales logged</div></div>
+    <div class="stat-box"><div class="n">${pending}</div><div class="l">Commission pending</div></div>
+    <div class="stat-box"><div class="n">${money(paidCash)}</div><div class="l">Cash paid out</div></div>
+  `;
+}
 
-      // Filter buttons
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-          render(this.dataset.cat);
-        });
-      });
+// ---------- RENDER: CATALOG (what sellers sell) ----------
+const CATEGORIES = ['All','Dog Feed','Imported Cars','Farm Produce','Electronics','Furniture','Other'];
 
-      // Add a subtle "Chinhoyi" label at town centre
-      L.marker([-17.3645, 30.2000], {
-        icon: L.divIcon({
-          className: 'town-label',
-          html: '<div style="background:#1e2a3a;color:#fff;padding:0.25rem 0.7rem;border-radius:20px;font-size:0.75rem;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.2);">Chinhoyi Town Centre</div>',
-          iconSize: [0, 0],
-          iconAnchor: [0, 0]
-        })
-      }).addTo(map).bindPopup('<strong>Chinhoyi Town Centre</strong><br>Hub of Mashonaland West');
+function renderCategoryChips() {
+  const wrap = document.getElementById('categoryChips');
+  wrap.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === currentCategory ? ' active' : '');
+    b.textContent = cat;
+    b.onclick = () => { currentCategory = cat; renderCategoryChips(); renderCatalog(); };
+    wrap.appendChild(b);
+  });
+}
+document.getElementById('searchInput').addEventListener('input', function() {
+  currentSearch = this.value.toLowerCase();
+  renderCatalog();
+});
 
-      // Fix map sizing when section becomes visible / window resizes
-      window.addEventListener('resize', () => map.invalidateSize());
-      setTimeout(() => map.invalidateSize(), 300);
+function renderCatalog() {
+  const grid = document.getElementById('catalogGrid');
+  let items = state.products.filter(p => p.stock > 0);
+  if (currentCategory !== 'All') items = items.filter(p => p.category === currentCategory);
+  if (currentSearch) items = items.filter(p =>
+    p.name.toLowerCase().includes(currentSearch) ||
+    p.desc.toLowerCase().includes(currentSearch)
+  );
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><i class="fas fa-box-open"></i><p>No products in this category right now.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(p => {
+    const low = p.stock <= 3;
+    const imgHtml = p.image
+      ? `<img src="${escapeHtml(p.image)}" onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\\'fas fa-image\\'></i>';" alt="">`
+      : `<i class="fas fa-image"></i>`;
+    return `
+      <div class="product">
+        <div class="product-img">${imgHtml}</div>
+        <div class="product-body">
+          <div class="product-title">${escapeHtml(p.name)}</div>
+          <div class="product-desc">${escapeHtml(p.desc)}</div>
+          <div class="product-price">${money(p.price)}</div>
+          <span class="product-commission"><i class="fas fa-coins"></i> ${money(p.commission)} cash / sale</span>
+          <div class="product-stock ${low ? 'low' : ''}">${p.stock} in stock${low ? ' · LOW' : ''}</div>
+          <div class="product-actions">
+            <button class="btn btn-green btn-sm" onclick="openSellModal('${p.id}')"><i class="fas fa-cash-register"></i> Log sale</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
-    })();
-  </script>
+// ---------- SELL MODAL ----------
+let pendingSell = null;
+function openSellModal(productId) {
+  if (!currentUser) { showLoginIfNeeded(); return; }
+  if (currentUser.role === 'owner') { toast('Owner cannot log sales — switch to a seller'); return; }
+  const p = state.products.find(x => x.id === productId);
+  if (!p || p.stock <= 0) { toast('Out of stock'); return; }
+  pendingSell = p;
+  document.getElementById('sellDetails').innerHTML = `
+    <p><strong>${escapeHtml(p.name)}</strong></p>
+    <p style="color:#5a6c7e; font-size:0.9rem; margin-top:0.25rem;">${escapeHtml(p.desc)}</p>
+    <p style="margin-top:0.5rem;">Price: <strong>${money(p.price)}</strong> · Commission: <strong>${money(p.commission)}</strong> per unit</p>
+    <p style="font-size:0.82rem; color:#8a9bb0; margin-top:0.3rem;">${p.stock} in stock</p>
+  `;
+  document.getElementById('sQty').value = 1;
+  document.getElementById('sQty').max = p.stock;
+  document.getElementById('sBuyer').value = '';
+  updateSellCommission();
+  document.getElementById('sellModal').classList.add('show');
+}
+function updateSellCommission() {
+  if (!pendingSell) return;
+  const qty = Math.max(1, parseInt(document.getElementById('sQty').value) || 1);
+  const total = qty * pendingSell.commission;
+  document.getElementById('sellCommissionPreview').innerHTML =
+    `You'll earn <strong style="color:#1e8449;">${money(total)}</strong> in cash commission (${qty} × ${money(pendingSell.commission)})`;
+}
+document.getElementById('sQty').addEventListener('input', updateSellCommission);
+function closeSellModal() {
+  document.getElementById('sellModal').classList.remove('show');
+  pendingSell = null;
+}
+document.getElementById('sellForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!pendingSell || !currentUser || currentUser.role !== 'seller') return;
+  const qty = Math.max(1, parseInt(document.getElementById('sQty').value) || 1);
+  if (qty > pendingSell.stock) { toast('Only ' + pendingSell.stock + ' in stock'); return; }
+  const buyer = document.getElementById('sBuyer').value.trim() || 'Walk-in';
+  const sale = {
+    id: uid(),
+    productId: pendingSell.id,
+    productName: pendingSell.name,
+    price: pendingSell.price,
+    commission: pendingSell.commission,
+    qty: qty,
+    totalPrice: +(pendingSell.price * qty).toFixed(2),
+    totalCommission: +(pendingSell.commission * qty).toFixed(2),
+    sellerName: currentUser.name,
+    sellerPhone: currentUser.phone,
+    buyer: buyer,
+    status: 'pending', // cash not yet handed over by owner
+    createdAt: new Date().toISOString(),
+    paidAt: null
+  };
+  pendingSell.stock -= qty;
+  state.sales.unshift(sale);
+  saveState();
+  closeSellModal();
+  renderAll();
+  toast(`Sale logged! ${money(sale.totalCommission)} cash commission pending`);
+});
+
+// ---------- RENDER: SALES BOARD ----------
+function renderSalesBoard() {
+  const wrap = document.getElementById('salesTable');
+  if (state.sales.length === 0) {
+    wrap.innerHTML = `<div class="empty"><i class="fas fa-receipt"></i><p>No sales logged yet.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Product</th><th>Qty</th><th>Seller</th><th>Buyer</th>
+        <th class="right">Sale</th><th class="right">Commission</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        ${state.sales.map(s => `
+          <tr>
+            <td>${fmtDate(s.createdAt)}</td>
+            <td>${escapeHtml(s.productName)}</td>
+            <td>${s.qty}</td>
+            <td>${escapeHtml(s.sellerName)}</td>
+            <td>${escapeHtml(s.buyer)}</td>
+            <td class="right">${money(s.totalPrice)}</td>
+            <td class="right"><strong>${money(s.totalCommission)}</strong></td>
+            <td><span class="badge ${s.status === 'paid' ? 'badge-paid' : 'badge-pending'}">${s.status === 'paid' ? 'Paid cash' : 'Pending cash'}</span></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ---------- RENDER: MY COMMISSION ----------
+function renderMyCommission() {
+  const header = document.getElementById('myHeader');
+  if (!currentUser || currentUser.role !== 'seller') {
+    header.innerHTML = `<p style="color:#5a6c7e;">Sign in as a seller to see your commission. <button class="btn btn-sm" onclick="openLogin()">Sign in</button></p>`;
+    document.getElementById('myStats').innerHTML = '';
+    document.getElementById('mySalesTable').innerHTML = '';
+    return;
+  }
+  header.innerHTML = `<p><strong>${escapeHtml(currentUser.name)}</strong> · ${escapeHtml(currentUser.phone)}</p>`;
+  const mine = state.sales.filter(s => s.sellerPhone === currentUser.phone);
+  const total = mine.reduce((a,s) => a + s.totalCommission, 0);
+  const paid = mine.filter(s => s.status === 'paid').reduce((a,s) => a + s.totalCommission, 0);
+  const pending = total - paid;
+  document.getElementById('myStats').innerHTML = `
+    <div class="dash-card orange"><div class="n">${money(total)}</div><div class="l">Total commission</div></div>
+    <div class="dash-card green"><div class="n">${money(paid)}</div><div class="l">Paid in cash</div></div>
+    <div class="dash-card red"><div class="n">${money(pending)}</div><div class="l">Pending cash</div></div>
+    <div class="dash-card"><div class="n">${mine.length}</div><div class="l">Sales logged</div></div>
+  `;
+  const wrap = document.getElementById('mySalesTable');
+  if (mine.length === 0) {
+    wrap.innerHTML = `<div class="empty"><i class="fas fa-receipt"></i><p>You haven't logged any sales yet. <a href="#catalog" onclick="showView('catalog',event)" style="color:#e67e22;">Go to catalog →</a></p></div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Product</th><th>Qty</th><th class="right">Sale</th><th class="right">My commission</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        ${mine.map(s => `
+          <tr>
+            <td>${fmtDate(s.createdAt)}</td>
+            <td>${escapeHtml(s.productName)}</td>
+            <td>${s.qty}</td>
+            <td class="right">${money(s.totalPrice)}</td>
+            <td class="right"><strong>${money(s.totalCommission)}</strong></td>
+            <td><span class="badge ${s.status === 'paid' ? 'badge-paid' : 'badge-pending'}">${s.status === 'paid' ? 'Paid cash' : 'Pending cash'}</span></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ---------- RENDER: OWNER ----------
+function renderOwner() {
+  if (!currentUser || currentUser.role !== 'owner') {
+    document.getElementById('ownerStats').innerHTML = '';
+    document.getElementById('ownerProducts').innerHTML = `<div class="empty"><i class="fas fa-lock"></i><p>Owner only. <button class="btn btn-sm" onclick="loginAsOwner()">Enter as owner</button></p></div>`;
+    document.getElementById('ownerPayouts').innerHTML = '';
+    return;
+  }
+  const totalSales = state.sales.reduce((a,s) => a + s.totalPrice, 0);
+  const totalComm = state.sales.reduce((a,s) => a + s.totalCommission, 0);
+  const paidComm = state.sales.filter(s => s.status === 'paid').reduce((a,s) => a + s.totalCommission, 0);
+  const pendingComm = totalComm - paidComm;
+  document.getElementById('ownerStats').innerHTML = `
+    <div class="dash-card"><div class="n">${state.products.length}</div><div class="l">Products</div></div>
+    <div class="dash-card orange"><div class="n">${money(totalSales)}</div><div class="l">Total sales</div></div>
+    <div class="dash-card green"><div class="n">${money(paidComm)}</div><div class="l">Commission paid</div></div>
+    <div class="dash-card red"><div class="n">${money(pendingComm)}</div><div class="l">Commission pending</div></div>
+  `;
+
+  const pWrap = document.getElementById('ownerProducts');
+  if (state.products.length === 0) {
+    pWrap.innerHTML = `<div class="empty"><i class="fas fa-box-open"></i><p>No products yet. Add your first product.</p></div>`;
+  } else {
+    pWrap.innerHTML = `
+      <table>
+        <thead><tr>
+          <th>Product</th><th>Category</th><th class="right">Price</th><th class="right">Commission</th><th>Stock</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+          ${state.products.map(p => `
+            <tr>
+              <td>${escapeHtml(p.name)}</td>
+              <td>${escapeHtml(p.category)}</td>
+              <td class="right">${money(p.price)}</td>
+              <td class="right">${money(p.commission)}</td>
+              <td>${p.stock}</td>
+              <td>
+                <button class="btn btn-outline btn-sm" onclick="openProductModal('${p.id}')"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  const payWrap = document.getElementById('ownerPayouts');
+  if (state.sales.length === 0) {
+    payWrap.innerHTML = `<div class="empty"><i class="fas fa-money-bill-wave"></i><p>No sales yet. Commission payouts appear here.</p></div>`;
+  } else {
+    payWrap.innerHTML = `
+      <table>
+        <thead><tr>
+          <th>Date</th><th>Product</th><th>Seller</th><th class="right">Sale</th><th class="right">Commission</th><th>Status</th><th>Action</th>
+        </tr></thead>
+        <tbody>
+          ${state.sales.map(s => `
+            <tr>
+              <td>${fmtDate(s.createdAt)}</td>
+              <td>${escapeHtml(s.productName)} (×${s.qty})</td>
+              <td>${escapeHtml(s.sellerName)}<br><small style="color:#8a9bb0;">${escapeHtml(s.sellerPhone)}</small></td>
+              <td class="right">${money(s.totalPrice)}</td>
+              <td class="right"><strong>${money(s.totalCommission)}</strong></td>
+              <td><span class="badge ${s.status === 'paid' ? 'badge-paid' : 'badge-pending'}">${s.status === 'paid' ? 'Paid cash' : 'Pending cash'}</span></td>
+              <td>
+                ${s.status === 'pending'
+                  ? `<button class="btn btn-green btn-sm" onclick="markPaid('${s.id}')"><i class="fas fa-hand-holding-usd"></i> Mark paid cash</button>`
+                  : `<button class="btn btn-gray btn-sm" onclick="markPending('${s.id}')"><i class="fas fa-undo"></i> Undo</button>`}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+}
+function markPaid(saleId) {
+  const s = state.sales.find(x => x.id === saleId);
+  if (!s) return;
+  s.status = 'paid';
+  s.paidAt = new Date().toISOString();
+  saveState();
+  renderAll();
+  toast(`Marked ${money(s.totalCommission)} paid cash to ${s.sellerName}`);
+}
+function markPending(saleId) {
+  const s = state.sales.find(x => x.id === saleId);
+  if (!s) return;
+  s.status = 'pending';
+  s.paidAt = null;
+  saveState();
+  renderAll();
+  toast('Reverted to pending');
+}
+
+// ---------- PRODUCT MODAL (owner) ----------
+function openProductModal(id) {
+  if (!currentUser || currentUser.role !== 'owner') { toast('Owner only'); return; }
+  const modal = document.getElementById('productModal');
+  const title = document.getElementById('productModalTitle');
+  const form = document.getElementById('productForm');
+  form.reset();
+  document.getElementById('pId').value = '';
+  if (id) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) return;
+    title.textContent = 'Edit product';
+    document.getElementById('pId').value = p.id;
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pPrice').value = p.price;
+    document.getElementById('pCommission').value = p.commission;
+    document.getElementById('pStock').value = p.stock;
+    document.getElementById('pCategory').value = p.category;
+    document.getElementById('pDesc').value = p.desc;
+    document.getElementById('pImage').value = p.image || '';
+  } else {
+    title.textContent = 'Add product';
+  }
+  modal.classList.add('show');
+}
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('show');
+}
+document.getElementById('productForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const id = document.getElementById('pId').value;
+  const data = {
+    name: document.getElementById('pName').value.trim(),
+    price: parseFloat(document.getElementById('pPrice').value),
+    commission: parseFloat(document.getElementById('pCommission').value),
+    stock: parseInt(document.getElementById('pStock').value) || 0,
+    category: document.getElementById('pCategory').value,
+    desc: document.getElementById('pDesc').value.trim(),
+    image: document.getElementById('pImage').value.trim()
+  };
+  if (id) {
+    const p = state.products.find(x => x.id === id);
+    if (p) Object.assign(p, data);
+    toast('Product updated ✓');
+  } else {
+    state.products.unshift({ id: uid(), ...data, createdAt: new Date().toISOString() });
+    toast('Product added ✓');
+  }
+  saveState();
+  closeProductModal();
+  renderAll();
+});
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  state.products = state.products.filter(p => p.id !== id);
+  saveState();
+  renderAll();
+  toast('Product deleted');
+}
+
+// ---------- RENDER ALL ----------
+function renderAll() {
+  renderHeroStats();
+  renderCategoryChips();
+  renderCatalog();
+  renderSalesBoard();
+  renderMyCommission();
+  renderOwner();
+  renderNavUser();
+}
+
+// ---------- MENU ----------
+document.getElementById('menuToggle').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('navLinks').classList.toggle('show');
+});
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('show'));
+});
+
+// ---------- INIT ----------
+loadState();
+seedIfEmpty();
+renderAll();
+showLoginIfNeeded();
+
+// Close modals with ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+  }
+});
+</script>
 </body>
 </html>
